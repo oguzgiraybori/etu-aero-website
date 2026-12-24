@@ -91,6 +91,13 @@ input::placeholder,textarea::placeholder{color:#5c6391;}
   [data-m="leads"]{gap:18px 20px !important;}
   [data-m="leads"] a{display:flex !important;align-items:center;min-height:40px;}
 }
+/* paketler: dört kart yan yana sığmayınca 3+1 yerine 2x2, telefonda tek sütun */
+@media (max-width:1199px){
+  [data-m="tiers"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+}
+@media (max-width:600px){
+  [data-m="tiers"]{grid-template-columns:minmax(0,1fr) !important;}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
   html{scroll-behavior:auto;}
@@ -163,14 +170,14 @@ input::placeholder,textarea::placeholder{color:#5c6391;}
     <div data-reveal="up" style="text-align:center;margin-bottom:14px;"><div style="display:inline-flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.3em;color:#38e0ff;"><span style="width:30px;height:1px;background:linear-gradient(90deg,transparent,#38e0ff);"></span><span>PAKETLER</span><span style="width:30px;height:1px;background:linear-gradient(270deg,transparent,#38e0ff);"></span></div></div>
     <div data-reveal="up" style="display:flex;justify-content:center;margin-bottom:14px;">{{ tTiers }}</div>
     <p data-reveal="up" data-delay="80" style="text-align:center;max-width:54ch;margin:0 auto 50px;font-size:16px;line-height:1.6;color:#9AA2C2;font-weight:300;">Her bütçeye uygun bir destek yolu var. Kademeler birikimlidir — üst paketler alt paketlerin tüm ayrıcalıklarını kapsar.</p>
-    <div data-m="tiers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:start;">
+    <div data-m="tiers" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;">
       <sc-for list="{{ tiers }}" as="ti" hint-placeholder-count="4">
         <div data-reveal="up" data-delay="{{ ti.delay }}" style="{{ ti.cardStyle }}">
           <sc-if value="{{ ti.featured }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:0;right:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#fff;background:linear-gradient(120deg,#a51a20,#d2232a);padding:6px 12px;border-bottom-left-radius:4px;">ANA SPONSOR</div></sc-if>
           <div style="height:4px;width:54px;border-radius:4px;background:{{ ti.accent }};margin-bottom:18px;"></div>
           <div style="font-family:'Chakra Petch';font-weight:800;font-size:30px;letter-spacing:.03em;color:{{ ti.accent }};transform:skewX(-7deg);">{{ ti.name }}</div>
           <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#7d88b5;">{{ ti.note }}</div>
-          <div style="margin-top:22px;display:flex;flex-direction:column;gap:11px;">
+          <div style="flex:1 0 auto;margin-top:22px;display:flex;flex-direction:column;gap:11px;">
             <sc-for list="{{ ti.perks }}" as="pk" hint-placeholder-count="4">
               <div style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;color:#C7D0EC;"><span style="flex:none;margin-top:2px;color:#38e0ff;font-weight:700;">✓</span><span>{{ pk }}</span></div>
             </sc-for>
@@ -396,7 +403,8 @@ class Component extends DCLogic {
       { t:'TAKIM', h:'Takim.dc.html' },
       { t:'TEST UÇUŞU', h:'oyun.html' }
     ];
-    const baseCard = 'position:relative;padding:30px 26px;border-radius:4px;overflow:hidden;';
+    // sütun flex: özellik listesi boşluğu doldurur, butonlar aynı hizada kalır
+    const baseCard = 'position:relative;display:flex;flex-direction:column;padding:30px 26px;border-radius:4px;overflow:hidden;';
     const mk = (name, accent, note, perks, opts) => {
       opts = opts || {};
       const featured = !!opts.featured;
