@@ -1,105 +1,67 @@
-<div align="center">
+# Alacakaranlık — Koyu Komuta Merkezi
 
-<img src="assets/etu-emblem.png" alt="ETU Aero" width="120" />
+Teknofest **Savaşan İHA** takımı Alacakaranlık ve İHA'sı **Zifir** için tanıtım + sponsor web sitesi.
 
-# ETU AERO · ZİFİR
+## Önizleme
 
-### Göklerin Yeni Gölgesi
+| Hero | Hakkımızda |
+|---|---|
+| ![Hero](screenshots/01-hero.png) |
 
-**TEKNOFEST 2027 — Savaşan İHA** kategorisine hazırlanan ETU Aero takımının resmî web sitesi.
+## Konsept
 
-</div>
+- **Hava:** Taktik HUD / komuta merkezi estetiği; yüksek teknoloji, fütüristik.
+- **Renk:** Koyu lacivert zemin (#070b16), kırmızı vurgu (#d2232a), cyan teknoloji aksanı (#38e0ff).
+- **Tipografi:** Chakra Petch (başlık) + IBM Plex Mono (telemetri/etiket) + Manrope (gövde).
+- **Animasyon:** Yüksek — HUD tarama çizgisi, nişangah pulse, hareketli grid, blink. `prefers-reduced-motion` ile kapatılır.
 
----
+## Sayfa yapısı
 
-## 🚀 Hakkında
+Site çok sayfalıdır; tüm sayfalar ortak sticky nav + footer kullanır:
 
-ETU Aero, insansız hava araçları üzerine çalışan, yeni kurulmuş bir üniversite takımıdır. İlk İHA'mız **Zifir**, otonom hava muharebesinde gökyüzünün en sessiz, en hızlı gölgesi olmak için tasarlanıyor.
+| Sayfa | Dosya | İçerik |
+|---|---|---|
+| Ana Sayfa | `Alacakaranlik.dc.html` | 3D hero, manifesto, Zifir & takım teaser'ları, sponsor çağrısı |
+| Hakkımızda | `Hakkimizda.dc.html` | Takım tanıtımı, istatistikler, haberler, galeri |
+| Zifir | `Zifir.dc.html` | İHA teknik veriler, kabiliyetler, yarışma yol haritası (`#yarisma`) |
+| Takım | `Takim.dc.html` | Üye kartları, departman filtresi, detay overlay |
+| Sponsorluk | `Sponsorluk.dc.html` | Neden sponsor, paketler (`#paketler`), iletişim formu (`#iletisim`) |
+| Test Uçuşu | `oyun.html` | Mini oyun |
 
-Bu site; sürükle-döndür özellikli **3B tanıtım sahnesi**, sponsorluk paketleri, tıklanınca açılan detay kartlı takım tanıtımı, yarışma yol haritası ve galeri bölümlerini içeren, tamamen statik (sunucu gerektirmeyen) bir web sitesidir.
+`index.html` ana sayfaya yönlendirir.
 
----
+## Mobil düzen
 
-## 🖼️ Ekran Görüntüleri
+Masaüstü düzeni satır içi stillerde (`style="..."`) durur ve **değişmez**. Mobil,
+ayrı dosyalar yerine her sayfanın `<helmet><style>` bloğunun sonundaki
+`MOBİL DÜZEN` katmanıyla kurulur:
 
-### Ana Sayfa — 3B Tanıtım Sahnesi
-> Karanlık bir stand üzerinde, örtüyle gizlenmiş Zifir prototipi. Fareyle sürükleyip döndürebilirsiniz.
+- Kancalar `data-m="..."` özniteliğidir (`nav`, `menu`, `btn`, `mcard`, `specs`, `cd`, …).
+  Satır içi stilleri ezmek gerektiği için kurallar `!important` kullanır.
+- Kırılım noktaları: **880px** (ana mobil düzen — hamburger menü de burada devreye girer),
+  **600px** (telefon: takım kartları liste satırına döner, hero HUD koordinatları gizlenir),
+  ayrıca yan çevrilmiş telefon için `max-height:560px and (orientation:landscape)`.
+- `viewport-fit=cover` + `env(safe-area-inset-*)` ile çentikli ekranlar desteklenir;
+  `prefers-reduced-motion` animasyonları kapatır.
+- Ana sayfadaki 3B sahne CSS ile ayarlanamaz; `frameCamera()` kamerayı en-boy
+  oranına göre kurar. Dikey ekranda kamera yükselip geriye çekilir (yatay görüş
+  alanı daralınca platform kadraj dışında kalıyordu), yatayda özgün çerçeveleme
+  korunur.
 
-![Ana sayfa](screenshots/01-anasayfa.png)
+Yeni bir bölüm eklerken: masaüstü için satır içi stili yaz, dar ekranda bozulan
+ne varsa `data-m` kancası verip `MOBİL DÜZEN` bloğunda düzelt.
 
-### İHA Zifir — Teknik Künye
-![Zifir bölümü](screenshots/02-zifir.png)
+## İçerik / placeholder
 
-### Takım
-![Takım sayfası](screenshots/03-takim.png)
+Gerçek veriyle değiştirilecek alanlar:
+- `Takim.dc.html` → `roster()` — üye bilgileri.
+- `Sponsorluk.dc.html` — sponsor slotları.
+- Görseller: haber kartları ve galeri `GÖRSEL` placeholder kutuları.
+- Marka görselleri: `assets/alacakaranliklogo.png` (amblem) ve `assets/alacakaranlikisim.png` (wordmark). Eski ETU AERO logoları kaldırıldı.
 
-### Sponsorluk
-![Sponsorluk sayfası](screenshots/04-sponsorluk.png)
+## Çalıştırma
 
----
-
-## 🎨 Tasarım Sistemi
-
-Tüm site, takım logosuyla **bütünleşik** bir tasarım sistemi üzerine kuruludur:
-
-- **Renkler:** Logodan örneklenen derin lacivert, elektrik mavisi ve kırmızı; turuncu "ateş" vurguları. Başlık renk geçişleri **mavi → turuncu → kırmızı**.
-- **Tipografi:** Logodaki "AERO" yazısının akışkan/dalgalanan karakterinden esinlenen, harf harf dalgalanan başlık imzası (Saira Condensed).
-- **Hareket:** Apple tarzı, aşağı kaydırdıkça beliren bölümler ve paralaks; yüksek enerjili, savunma-teknoloji estetiği.
-
----
-
-## 📂 Dosya Yapısı
-
-```
-├── index.html              → ana sayfaya yönlendirir
-├── ETU Aero.dc.html        → Ana sayfa (3B sahne + tüm bölümler)
-├── Takim.dc.html           → Takım sayfası (14 üye, 4 departman filtresi, detay kartları)
-├── Sponsorluk.dc.html      → Sponsorluk detay sayfası
-├── support.js              → çalışma zamanı (gerekli)
-├── assets/                 → logo ve amblem görselleri (gerekli)
-├── docs/                   → DEPLOY.md — yayına alma rehberi
-└── screenshots/            → README görselleri
-```
-
-> **Not:** `.dc.html` dosyaları `support.js` ve `assets/` klasörüne ihtiyaç duyar — hepsini birlikte yükleyin.
-
----
-
-## 🌐 Yayına Alma
-
-Site tamamen statik dosyalardan oluşur; kurulum gerektirmez. En kolay yollar:
-
-- **GitHub Pages** (önerilen, ücretsiz, kalıcı)
-- **Netlify Drop** (klasörü sürükle-bırak, en hızlı)
-- **Vercel**
-
-İkisi de dakikalar içinde yayına alır. Adım adım anlatım, kontrol listesi ve sorun giderme için:
-
-➡️ **[docs/DEPLOY.md](docs/DEPLOY.md)** — tam yayına alma rehberi
-
-> **Özet (GitHub Pages):** Depoyu oluştur → tüm dosyaları yükle → **Settings → Pages** → Branch: `main` → **Save**. Birkaç dakikada `https://<kullanıcı>.github.io/<depo>/` adresinde yayında.
-
-> ⚠️ `support.js` ve `assets/` klasörünü diğer dosyalarla **aynı yere** yükleyin; dosya adlarını değiştirmeyin.
+`*.dc.html` dosyaları bu tasarım ortamının Design Component formatıdır (inline-style, `support.js` ile çalışır). Üretime taşırken kök dizindeki **`handoff.md`** dosyasındaki teknik notları izleyin (stack, responsive breakpoint'ler, form backend, SEO).
 
 ---
-
-## ✏️ Güncellenecek İçerikler
-
-Şu an yer tutucu (placeholder) olan ve sizin doldurmanız gereken alanlar:
-
-- [ ] Takım üyelerinin fotoğrafları
-- [ ] Sosyal medya hesap bağlantıları (Instagram, LinkedIn, YouTube — logolar hazır, linkler eklenecek)
-- [x] ~~Takım üye bilgileri~~ — 14 üye Excel'den işlendi; kaptan (kırmızı) + bölüm kaptanları (mavi) rozetleri, tıklanınca detay kartı ✓
-- [x] ~~İletişim bilgisi~~ — Takım kaptanı Eren Can Dönertaş (e-posta + telefon), TOBB ETU · Ankara ✓
-- [x] ~~Sponsor logoları~~ — henüz sponsor yok; "ilk destekçimiz siz olun" daveti eklendi ✓
-- [ ] Haber/duyuru görselleri ve galeri fotoğrafları
-
----
-
-<div align="center">
-
-**ZİFİR · GÖKLERİN YENİ GÖLGESİ**
-
-© 2026 ETU AERO
-
-</div>
+© 2026 Alacakaranlık · TOBB ETÜ · Savaşan İHA
