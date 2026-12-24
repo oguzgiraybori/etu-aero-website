@@ -25,7 +25,7 @@ Site çok sayfalıdır; tüm sayfalar ortak sticky nav + footer kullanır:
 | Hakkımızda | `Hakkimizda.dc.html` | Takım tanıtımı, istatistikler, haberler, galeri |
 | Zifir | `Zifir.dc.html` | İHA teknik veriler, kabiliyetler, yarışma yol haritası (`#yarisma`) |
 | Takım | `Takim.dc.html` | Üye kartları, departman filtresi, detay overlay |
-| Sponsorluk | `Sponsorluk.dc.html` | Neden sponsor, paketler (`#paketler`), iletişim formu (`#iletisim`) |
+| Sponsorluk | `Sponsorluk.dc.html` | Neden sponsor, paketler (`#paketler`), malzeme listesi ve tahmini fiyatlar (`#malzemeler`), iletişim formu (`#iletisim`) |
 | Test Uçuşu | `oyun.html` | Mini oyun |
 
 `index.html` ana sayfaya yönlendirir.
@@ -56,6 +56,7 @@ ne varsa `data-m` kancası verip `MOBİL DÜZEN` bloğunda düzelt.
 Gerçek veriyle değiştirilecek alanlar:
 - `Takim.dc.html` → `roster()` — üye bilgileri.
 - `Sponsorluk.dc.html` — sponsor slotları.
+- `Sponsorluk.dc.html` → `catalog` — malzeme listesi. Temin edilen parçanın satırına `{ have:true }` yazılınca "Elimizde olanlar"a geçer ve toplamdan düşer.
 - Görseller: haber kartları ve galeri `GÖRSEL` placeholder kutuları.
 - Marka görselleri: `assets/alacakaranliklogo.png` (amblem) ve `assets/alacakaranlikisim.png` (wordmark). Eski ETU AERO logoları kaldırıldı.
 

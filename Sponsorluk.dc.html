@@ -87,6 +87,12 @@ input::placeholder,textarea::placeholder{color:#5c6391;}
   [data-m="tiers"]{gap:12px !important;}
   [data-m="tiers"] > div{padding:24px 20px !important;}
 
+  /* malzeme listesi: tek sütun, "sponsor ol" bağlantısı 44px dokunma hedefi */
+  [data-m="parts"]{grid-template-columns:minmax(0,1fr) !important;gap:12px !important;}
+  [data-m="parts"] > div{padding-left:20px !important;padding-right:20px !important;}
+  [data-m="part"]{column-gap:14px !important;}
+  [data-m="part"] > a{align-self:center;display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 -12px;}
+
   /* lider kartlarında e-posta dokunma hedefi */
   [data-m="leads"]{gap:18px 20px !important;}
   [data-m="leads"] a{display:flex !important;align-items:center;min-height:40px;}
@@ -145,6 +151,7 @@ input::placeholder,textarea::placeholder{color:#5c6391;}
     <p style="margin:22px 0 30px;max-width:60ch;font-size:clamp(16px,1.9vw,21px);line-height:1.6;color:#AEB6D6;font-weight:300;">Markanızı geleceğin mühendislerinin ve milli teknoloji hamlesinin yanına yazın. Zifir'i birlikte havalandıralım.</p>
     <div data-m="btn-row" style="display:flex;gap:12px;flex-wrap:wrap;">
       <a data-m="btn" href="#paketler" style="text-decoration:none;font-family:'Chakra Petch';font-weight:700;font-size:16px;letter-spacing:.08em;color:#fff;padding:14px 28px;background:linear-gradient(120deg,#a51a20,#d2232a);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.15);transform:translateY(-2px);">PAKETLERİ GÖR</a>
+      <a data-m="btn" href="#malzemeler" style="text-decoration:none;font-family:'Chakra Petch';font-weight:700;font-size:16px;letter-spacing:.08em;color:#EAECF5;padding:14px 28px;border:1px solid rgba(255,255,255,0.2);border-radius:4px;transition:background .25s;" style-hover="background:rgba(56,224,255,0.12);">MALZEME LİSTESİ</a>
       <a data-m="btn" href="#iletisim" style="text-decoration:none;font-family:'Chakra Petch';font-weight:700;font-size:16px;letter-spacing:.08em;color:#EAECF5;padding:14px 28px;border:1px solid rgba(255,255,255,0.2);border-radius:4px;transition:background .25s;" style-hover="background:rgba(56,224,255,0.12);">İLETİŞİME GEÇ</a>
     </div>
   </div>
@@ -185,6 +192,51 @@ input::placeholder,textarea::placeholder{color:#5c6391;}
           <a href="#iletisim" style="margin-top:24px;display:block;text-align:center;text-decoration:none;font-family:'Chakra Petch';font-weight:700;font-size:15px;letter-spacing:.08em;color:{{ ti.btnColor }};padding:13px;background:{{ ti.btnBg }};border:1px solid {{ ti.btnBorder }};border-radius:4px;transition:filter .25s;" style-hover="filter:brightness(1.18);">SPONSOR OL</a>
         </div>
       </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- MALZEME LİSTESİ -->
+<section id="malzemeler" data-screen-label="Malzeme listesi" style="padding:clamp(70px,10vh,120px) clamp(20px,6vw,90px);background:linear-gradient(180deg,#0a0f1e,#070b16);border-top:1px solid rgba(255,255,255,0.05);">
+  <div style="width:100%;max-width:1280px;margin:0 auto;">
+    <div data-m="head-row" data-reveal="up" style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:40px;">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;color:#38e0ff;margin-bottom:14px;">// MALZEME LİSTESİ</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-weight:800;font-size:clamp(28px,4vw,46px);letter-spacing:.01em;color:#EAECF5;transform:skewX(-6deg);">Zifir'in bir parçası olun.</h2>
+      </div>
+      <p style="margin:0;max-width:48ch;font-size:16px;line-height:1.6;color:#9AA2C2;font-weight:300;">Zifir'i uçurmak için henüz elimizde olmayan parçalar ve tahmini fiyatları. Tek bir parçaya, bir sisteme ya da listenin tamamına sponsor olabilirsiniz.</p>
+    </div>
+    <div data-m="parts" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;">
+      <sc-for list="{{ partGroups }}" as="pg" hint-placeholder-count="4">
+        <div data-reveal="up" data-delay="{{ pg.delay }}" style="position:relative;padding:24px 26px 8px;border:1px solid rgba(255,255,255,0.07);border-radius:4px;background:linear-gradient(180deg,rgba(56,224,255,0.05),rgba(255,255,255,0.012));overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;width:46px;height:2px;background:linear-gradient(90deg,#38e0ff,transparent);"></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px;font-family:'IBM Plex Mono',monospace;">
+            <h3 style="margin:0;font-weight:400;font-size:12px;letter-spacing:.16em;color:#38e0ff;">{{ pg.title }}</h3>
+            <span style="flex:none;font-size:10px;letter-spacing:.14em;color:#7d88b5;">TAHMİNİ FİYAT</span>
+          </div>
+          <sc-for list="{{ pg.items }}" as="pt" hint-placeholder-count="3">
+            <div data-m="part" style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:5px 18px;padding:15px 0;border-top:1px solid rgba(255,255,255,0.06);">
+              <div style="font-family:'Chakra Petch';font-weight:700;font-size:17px;line-height:1.3;color:#EAECF5;">{{ pt.name }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;text-align:right;white-space:nowrap;color:#EAECF5;">{{ pt.price }}</div>
+              <div style="font-size:13.5px;line-height:1.5;color:#9AA2C2;font-weight:300;">{{ pt.desc }}</div>
+              <a href="{{ pt.mail }}" aria-label="{{ pt.label }}" style="justify-self:end;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11px;letter-spacing:.1em;white-space:nowrap;text-decoration:none;color:#38e0ff;transition:color .25s;" style-hover="color:#FFFFFF;">SPONSOR OL →</a>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <div data-reveal="up" style="display:flex;flex-direction:column;justify-content:center;padding:26px;border:1px solid rgba(56,224,255,0.5);border-radius:4px;background:linear-gradient(180deg,rgba(56,224,255,0.14),rgba(255,255,255,0.012));">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;color:#38e0ff;">{{ partsTotalLabel }}</div>
+        <div style="margin-top:10px;font-family:'Chakra Petch';font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.15;color:#EAECF5;">{{ partsTotal }}</div>
+        <p style="margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#9AA2C2;font-weight:300;">Fiyatlar 2026 ön maliyet çalışmamızdaki tahminlerdir. Gövde üretimi, test ve ulaşım giderleri dahil değildir.</p>
+      </div>
+      <div data-reveal="up" data-delay="80" style="padding:26px;border:1px solid rgba(255,255,255,0.08);border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0.008));">
+        <h3 style="margin:0 0 16px;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:12px;letter-spacing:.16em;color:#38e0ff;">ELİMİZDE OLANLAR</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px 20px;">
+          <sc-for list="{{ partsOwned }}" as="ow" hint-placeholder-count="4">
+            <div style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;color:#C7D0EC;"><span style="flex:none;margin-top:2px;color:#38e0ff;font-weight:700;">✓</span><span>{{ ow }}</span></div>
+          </sc-for>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -426,7 +478,56 @@ class Component extends DCLogic {
       mk('ALTIN', '#FFC24B', 'Güçlü iş birliği', ['Gümüş ayrıcalıklarının tümü', 'İHA gövdesinde orta boy logo', 'Teknik raporlarda görünürlük', 'Atölye ziyareti'], { delay:160 }),
       mk('PLATİN', '#7fdcff', 'Ana sponsor', ['Altın ayrıcalıklarının tümü', 'İHA üzerinde en büyük logo', 'Özel içerik & röportaj', 'Tüm mecralarda öncelikli yer', 'İsim hakkı opsiyonu'], { featured:true, delay:240 })
     ];
+    // MALZEME LİSTESİ: fiyatlar 2026 ön maliyet tahminleri, en yakın 100 TL'ye yuvarlanmış.
+    // Parça temin edilince satırına { have:true } ekleyin: "Elimizde olanlar"a geçer, toplamdan düşer.
+    // Model adı yazmayın: teknik veriler Zifir sayfasında henüz gizli.
+    const part = (name, desc, price, opts) => {
+      opts = opts || {};
+      return { name, desc, lo: price, hi: opts.upTo || price, have: !!opts.have };
+    };
+    const catalog = [
+      { title:'UÇUŞ VE GÖREV', items:[
+        part('Otopilot ve GPS', 'Uçuşu yöneten ana kart ve hassas konumlama', 62500),
+        part('Görev bilgisayarı', 'Rakip İHA\'yı görüntüden tespit eder', 19900),
+        part('Kayıt diski', 'Müsabaka videosunu uçuş boyunca kaydeder', 5600)
+      ] },
+      { title:'KAMERA VE HABERLEŞME', items:[
+        part('Kamera', 'Hızlı manevrada bozulmayan görüntü', 6500),
+        part('Telemetri modemi', 'İHA ile yer istasyonu arasındaki veri bağı', 2700),
+        part('RC kumanda sistemi', 'Güvenlik pilotunun kumandası', 22600)
+      ] },
+      { title:'İTKİ VE GÜÇ', items:[
+        part('İtki motoru', 'Zifir\'i ileri taşıyan fırçasız motor', 5100),
+        part('Motor sürücüsü (ESC)', 'Bataryadan motora giden gücü ayarlar', 1900, { upTo:2200 }),
+        part('Ana batarya', 'Tüm sistemi besleyen LiPo batarya', 14300)
+      ] },
+      { title:'KONTROL VE KARTLAR', items:[
+        part('Servolar (4 adet)', 'Kontrol yüzeylerini hareket ettirir', 2300),
+        part('Özgün devre kartları (5 adet)', 'Kendi tasarladığımız kartların üretimi', 9000, { upTo:11000 }),
+        part('Kablo ve konnektör', 'Sistemleri birbirine bağlayan sarf malzemesi', 1500, { upTo:2500 })
+      ] }
+    ];
+    const tl = (lo, hi) => {
+      const f = (n) => n.toLocaleString('tr-TR');
+      return lo === hi ? '≈ ' + f(lo) + ' TL' : f(lo) + '–' + f(hi) + ' TL';
+    };
+    const allParts = catalog.reduce((a, g) => a.concat(g.items), []);
+    const missing = allParts.filter(p => !p.have);
+    const roundedSum = (k) => Math.round(missing.reduce((s, p) => s + p[k], 0) / 1000) * 1000;
+    const partGroups = catalog.map((g, i) => ({
+      title: g.title, delay: (i % 2) * 80,
+      items: g.items.filter(p => !p.have).map(p => ({
+        name: p.name, desc: p.desc, price: tl(p.lo, p.hi),
+        label: p.name + ' için sponsor ol, e-posta gönder',
+        mail: 'mailto:Alacakaranlik.iha@gmail.com?subject=' + encodeURIComponent('Malzeme sponsorluğu: ' + p.name)
+      }))
+    })).filter(g => g.items.length);
+    const partsOwned = ['10 m² karbon fiber', 'Model uçak gövdeleri ve kanatları', 'Eğitim kumandaları', 'LiPo şarj cihazları']
+      .concat(allParts.filter(p => p.have).map(p => p.name));
     return {
+      partGroups, partsOwned,
+      partsTotalLabel: missing.length + ' PARÇANIN TAHMİNİ TOPLAMI',
+      partsTotal: tl(roundedSum('lo'), roundedSum('hi')),
       rootRef: this.rootRef, navRef: this.navRef, progressRef: this.progressRef,
       isMobile: mob, desktopNav: !mob, menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
