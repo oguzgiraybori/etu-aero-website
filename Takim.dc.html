@@ -257,8 +257,7 @@ body::-webkit-scrollbar-thumb{background:#13314a;border-radius:8px;}
           <sc-if value="{{ sel.contactShow }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);">
               <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#d2232a;margin-bottom:10px;">// KAPTAN İLETİŞİM</div>
-              <a href="{{ sel.emailHref }}" style="display:block;font-size:15px;color:#D4DAF0;text-decoration:none;margin-bottom:6px;">{{ sel.email }}</a>
-              <a href="{{ sel.phoneHref }}" style="display:block;font-size:15px;color:#D4DAF0;text-decoration:none;">{{ sel.phone }}</a>
+              <a href="{{ sel.emailHref }}" style="display:block;font-size:15px;color:#D4DAF0;text-decoration:none;">{{ sel.email }}</a>
             </div>
           </sc-if>
         </div>
@@ -311,7 +310,7 @@ body::-webkit-scrollbar-thumb{background:#13314a;border-radius:8px;}
         <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;color:#38e0ff;margin-bottom:18px;">// İLETİŞİM</div>
         <div style="font-family:'Chakra Petch';font-weight:700;font-size:18px;color:#EAECF5;">Eren Can Dönertaş</div>
         <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:#38e0ff;margin:4px 0 12px;">TAKIM KAPTANI</div>
-        <a data-m="flink" href="mailto:eren208can@gmail.com" style="display:block;font-size:15.5px;color:#D4DAF0;text-decoration:none;margin-bottom:7px;">eren208can@gmail.com</a>
+        <a data-m="flink" href="mailto:Alacakaranlik.iha@gmail.com" style="display:block;font-size:15.5px;color:#D4DAF0;text-decoration:none;margin-bottom:12px;">Alacakaranlik.iha@gmail.com</a>
         <div style="font-size:14px;color:#7d88b5;line-height:1.7;">TOBB ETU · Ankara<br>Türkiye</div>
       </div>
       <div>
@@ -370,7 +369,7 @@ class Component extends DCLogic {
         photo:'assets/team/eren-can-donertas.jpg', focus:'50% 12%',
         also:[{ dept:'yazilim', role:'Otonom Görev Algoritmaları' }],
         badge:'TAKIM KAPTANI', badgeColor:'red', captain:true,
-        email:'eren208can@gmail.com', phone:'',
+        email:'Alacakaranlik.iha@gmail.com',
         skills:'Python, C, C++, Sponsorluk-İletişim, Algoritma, Sunum, Git',
         exp:'Solarity AI (12.12.2025 – 19.04.2026)\nTUSAŞ (12.05.2026 – )',
         github:'https://github.com/Eren-Can-Donertas', linkedin:'https://www.linkedin.com/in/eren-can-donertas/',
@@ -619,7 +618,6 @@ class Component extends DCLogic {
         experience, expShow: experience.length > 0,
         contactShow: !!s.captain,
         email: s.email || '', emailHref: 'mailto:' + (s.email || ''),
-        phone: s.phone || '', phoneHref: 'tel:+90' + (s.phone || '').replace(/\D/g,'').replace(/^0/, ''),
         gridCols: mob ? '1fr' : '340px 1fr'
       };
     }
