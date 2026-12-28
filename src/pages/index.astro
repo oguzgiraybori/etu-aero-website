@@ -1,5 +1,6 @@
 ---
 import '@fontsource/grenze/600.css';
+import gorsel from '../assets/acilis.webp';
 ---
 <!doctype html>
 <html lang="tr">
@@ -12,13 +13,21 @@ import '@fontsource/grenze/600.css';
   </head>
   <body>
     <main class="acilis">
-      <div class="sahne" id="sahne"></div>
+      <div class="sahne" id="sahne" data-src={gorsel.src}></div>
       <h1>Şafakta örtü kalkacak</h1>
     </main>
     <script>
-      import { mountSiluet } from '../scene/siluet.js';
+      import { mountAcilis } from '../scene/acilis.js';
+      const host = document.querySelector<HTMLElement>('#sahne')!;
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      (window as any).siluet = mountSiluet(document.querySelector('#sahne')!, { still });
+      mountAcilis(host, host.dataset.src!, { still }).then(
+        (s) => { (window as any).acilis = s; },
+        () => {
+          // WebGL yoksa görselin karartılmış durağan hali
+          host.classList.add('duragan');
+          host.style.backgroundImage = `url(${host.dataset.src})`;
+        },
+      );
     </script>
   </body>
 </html>
@@ -28,13 +37,11 @@ import '@fontsource/grenze/600.css';
   html, body { background: #000; }
   .acilis { position: relative; height: 100svh; overflow: hidden; }
   .sahne, .sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .isik { animation: safak 5s cubic-bezier(.3, 0, .3, 1) both; }
-  @keyframes safak { from { opacity: .25; } }
+  .duragan { background: center / cover no-repeat; filter: brightness(.42) saturate(1.6); }
   h1 {
-    position: absolute; inset-inline: 0; bottom: 8svh; padding-inline: 5vw;
-    font: 600 min(9.4vw, 19svh)/.95 'Grenze', serif; letter-spacing: -.012em;
+    position: absolute; inset-inline: 0; bottom: 5.5svh; padding-inline: 5vw;
+    font: 600 min(8.6vw, 14.5svh)/.95 'Grenze', serif; letter-spacing: -.012em;
     text-align: center; text-wrap: balance; color: #e9d9cf;
   }
-  @media (max-width: 700px) { h1 { font-size: 17.5vw; bottom: 11svh; } }
-  @media (prefers-reduced-motion: reduce) { .isik { animation: none; } }
+  @media (max-width: 700px) { h1 { font-size: 17.5vw; bottom: 19svh; } }
 </style>
