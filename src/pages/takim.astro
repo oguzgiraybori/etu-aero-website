@@ -4,7 +4,7 @@ import Art from '../components/Art.astro';
 import Icon from '../components/Icon.astro';
 import Portrait from '../components/Portrait.astro';
 import { team, deptLabel } from '../data/team.js';
-import ekip from '../assets/art/ekip.webp';
+import salon from '../assets/nocturne/sahne/takim.webp';
 import '../styles/pages/team.css';
 // Kaptan yönetimde kayıtlı; listede ikinci görevinin olduğu bölümde görünür.
 const groups = [
@@ -13,11 +13,11 @@ const groups = [
   { id: 'makine', label: 'Mekanik' },
 ].map((g) => ({ ...g, people: team.filter((m) => (m.dept === 'yonetim' ? m.also[0]?.dept : m.dept) === g.id) }));
 ---
-<Base title="Takım · Alacakaranlık" description="Zifir'i tasarlayan, kodlayan ve uçuracak ekip. Yönetim, yazılım, elektronik ve mekanik departmanlarından oluşan Alacakaranlık kadrosu.">
+<Base time={0.64} title="Takım · Alacakaranlık" description="Zifir'i tasarlayan, kodlayan ve uçuracak ekip. Yönetim, yazılım, elektronik ve mekanik departmanlarından oluşan Alacakaranlık kadrosu.">
   <section class="page-hero team-hero" aria-labelledby="t-baslik">
-    <Art src={ekip} eager parallax="0.05" class="fade-b" pos="50% 55%" />
+    <Art src={salon} eager parallax="0.03" class="erit-b" pos="50% 45%" />
     <div class="wrap page-hero__text">
-      <h1 class="t-hero worn" id="t-baslik" data-reveal="mask">Takım</h1>
+      <h1 class="t-hero" id="t-baslik" data-reveal="baslik">Takım</h1>
       <p class="t-lead" data-reveal style="--d:2">Zifir’i tasarlayan, kodlayan ve uçuracak ekip. Bir kişiye dokunarak tüm bilgilerine ulaşabilirsiniz.</p>
     </div>
   </section>
@@ -26,10 +26,10 @@ const groups = [
     <div class="wrap">
       {groups.map((g, k) => (
         <section class="group" aria-labelledby={`b-${g.id}`}>
-          <h2 class="t-section worn" id={`b-${g.id}`} data-reveal="mask">{g.label}</h2>
+          <h2 class="t-section" id={`b-${g.id}`} data-reveal="baslik">{g.label}</h2>
           <ul class="cards">
             {g.people.map((m, i) => (
-              <li data-reveal style={`--d:${i % 4}`}>
+              <li data-reveal="gorsel" style={`--d:${i % 4}`}>
                 <button class="card" data-open={`uye-${m.id}`} aria-haspopup="dialog">
                   <Portrait id={m.id} name="" width={420} eager={k === 0 && i < 4} />
                   <span class="card__body">
