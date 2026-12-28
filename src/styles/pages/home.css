@@ -67,7 +67,8 @@
 .race .route { margin-block: clamp(56px, 6.5vw, 108px) 34px; }
 
 /* ===== ekip ===== */
-.crew { padding-top: clamp(60px, 6vw, 100px); }
+.race { padding-bottom: calc(var(--section) * .5); }
+.crew { padding-block: calc(var(--section) * .55) calc(var(--section) * .2); }
 .crew .bas > div { display: grid; gap: 18px; justify-items: start; }
 .crew__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 22px; margin-top: clamp(44px, 4.6vw, 72px); }
 .crew__list strong { display: block; margin-top: 16px; font: 600 clamp(17px, 1.35vw, 21px)/1.3 var(--font-display); color: var(--text-primary); }
@@ -75,7 +76,7 @@
 
 /* ===== çağrı ===== */
 .call { position: relative; isolation: isolate; min-height: min(108svh, 1000px); display: grid; align-items: center; padding-block: 90px clamp(150px, 17vw, 280px); }
-.call .art { z-index: -1; }
+.call .art { z-index: -1; top: -6%; }
 .call__in > * + * { margin-top: 26px; }
 .call__in .t-hero { max-width: 9em; }
 .call .t-lead { color: var(--text-primary); max-width: 44ch; }
