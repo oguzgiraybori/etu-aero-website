@@ -121,8 +121,8 @@ export async function mountHero(host) {
   const canvas = document.createElement('canvas');
   canvas.className = 'hero__gl';
   canvas.setAttribute('aria-hidden', 'true');
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
-  if (!gl) return;
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+  if (!gl) return; // ekran kartı yoksa durağan görsel kalır
   const [sky, craft] = await Promise.all([load(set.gok), load(set.arac)]);
 
   const scene = program(gl, VERT, FRAG), dust = program(gl, PV, PF);
@@ -160,10 +160,10 @@ export async function mountHero(host) {
   }
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  let dpr = 1, W = 0, H = 0, box = [0, 0, 1, 1];
+  let dpr = 1, quality = 1, W = 0, H = 0, box = [0, 0, 1, 1];
   const resize = () => {
     W = host.clientWidth; H = host.clientHeight;
-    dpr = Math.min(small ? 1.25 : 1.5, devicePixelRatio || 1);
+    dpr = Math.min(small ? 1.25 : 1.5, devicePixelRatio || 1) * quality;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     // görselin asıl kadrajı, CSS'teki durağan görselle birebir aynı yer
     const w = art.offsetWidth / set.w, h = w * 941 / 1672;
@@ -172,6 +172,18 @@ export async function mountHero(host) {
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   if (!small) addEventListener('pointermove', (e) => { mouse.tx = (0.5 - e.clientX / innerWidth) * 12; mouse.ty = (0.5 - e.clientY / innerHeight) * 8; }, { passive: true });
+
+  // kare süresi uzarsa önce çözünürlük düşer, yetmezse durağan görsele dönülür
+  let prev = 0, sum = 0, n = 0, off = false;
+  function pace() {
+    const now = performance.now(), d = now - prev; prev = now;
+    if (d > 250) { sum = n = 0; return; }
+    sum += d;
+    if (++n < 45) return;
+    const avg = sum / n; sum = n = 0;
+    if (avg < 37) return; // 30 karelik güç tasarrufu modu sorun sayılmaz
+    if (quality > 0.5) { quality *= 0.75; resize(); } else if (avg > 50) { off = true; canvas.classList.remove('is-on'); setTimeout(() => canvas.remove(), 600); }
+  }
 
   let travel = 0;
   function frame(t, dt = 0.016) {
@@ -200,6 +212,6 @@ export async function mountHero(host) {
   art.after(canvas);
   requestAnimationFrame(() => canvas.classList.add('is-on'));
   canvas.addEventListener('webglcontextlost', () => canvas.remove());
-  animate(host, frame);
+  animate(host, (t, dt) => { if (off) return; pace(); frame(t, dt); });
   return { frame, gl, canvas };
 }
