@@ -2,7 +2,8 @@
 .footer .art { z-index: -1; opacity: .62; }
 .footer__in { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 48px var(--gap); }
 .footer h2 { font: 700 24px/1.2 var(--font-display); margin-bottom: 14px; }
-.footer__brand img { width: 104px; height: auto; margin-bottom: 22px; }
+.footer__brand img { width: 168px; height: auto; }
+.footer__brand img + img { margin: 12px 0 24px; }
 .footer__brand p { max-width: 34ch; }
 .footer nav ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 28px; }
 .footer li { min-height: 40px; display: flex; align-items: center; overflow-wrap: anywhere; }

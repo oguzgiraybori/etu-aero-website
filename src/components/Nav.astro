@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { nav } from '../data/site.js';
-import symbol from '../assets/brand/symbol.png';
-import wordmark from '../assets/brand/wordmark.png';
+import symbol from '../assets/brand/symbol.svg';
+import wordmark from '../assets/brand/wordmark.svg';
 import gece from '../assets/art/gece.webp';
 import Icon from './Icon.astro';
 import Btn from './Btn.astro';
@@ -12,8 +12,8 @@ const cur = (h: string) => (h === here || (here === '/index' && h === '/') ? 'pa
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="brand" href="/" aria-label="Alacakaranlık, ana sayfa">
-      <Image src={symbol} alt="" width={116} loading="eager" />
-      <Image src={wordmark} alt="" width={344} loading="eager" />
+      <img src={symbol.src} alt="" width="420" height="244" />
+      <img src={wordmark.src} alt="" width="415" height="27" />
     </a>
     <nav class="nav__links" aria-label="Ana menü">
       {nav.map((l) => <a class="firca" href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
@@ -26,7 +26,7 @@ const cur = (h: string) => (h === here || (here === '/index' && h === '/') ? 'pa
   <Image class="menu__bg" src={gece} alt="" width={900} loading="lazy" />
   <div class="menu__in">
     <div class="menu__top">
-      <a class="brand" href="/" aria-label="Alacakaranlık, ana sayfa"><Image src={symbol} alt="" width={116} /><Image src={wordmark} alt="" width={344} /></a>
+      <a class="brand" href="/" aria-label="Alacakaranlık, ana sayfa"><img src={symbol.src} alt="" width="420" height="244" /><img src={wordmark.src} alt="" width="415" height="27" /></a>
       <button class="nav__toggle" id="menu-kapat" aria-label="Menüyü kapat"><Icon name="kapat" /></button>
     </div>
     <nav aria-label="Mobil menü">
