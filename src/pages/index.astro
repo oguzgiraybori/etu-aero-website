@@ -1,47 +1,160 @@
 ---
-import '@fontsource/grenze/600.css';
-import gorsel from '../assets/acilis.webp';
----
-<!doctype html>
-<html lang="tr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
-    <title>Alacakaranlık</title>
-    <link rel="icon" href="data:," />
-  </head>
-  <body>
-    <main class="acilis">
-      <div class="sahne" id="sahne" data-src={gorsel.src}></div>
-      <h1>Şafakta örtü kalkacak</h1>
-    </main>
-    <script>
-      import { mountAcilis } from '../scene/acilis.js';
-      const host = document.querySelector<HTMLElement>('#sahne')!;
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      mountAcilis(host, host.dataset.src!, { still }).then(
-        (s) => { (window as any).acilis = s; },
-        () => {
-          // WebGL yoksa görselin karartılmış durağan hali
-          host.classList.add('duragan');
-          host.style.backgroundImage = `url(${host.dataset.src})`;
-        },
-      );
-    </script>
-  </body>
-</html>
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import Btn from '../components/Btn.astro';
+import TextLink from '../components/TextLink.astro';
+import Icon from '../components/Icon.astro';
+import Portrait from '../components/Portrait.astro';
+import { roadmap, stateLabel, capabilities, intro } from '../data/zifir.js';
+import { sponsors } from '../data/sponsorship.js';
+import { team } from '../data/team.js';
+import hero from '../assets/art/hero.webp';
+import heroDar from '../assets/art/hero-dar.webp';
+import gok from '../assets/art/hero-gok.webp?url';
+import arac from '../assets/art/hero-arac.webp?url';
+import gokDar from '../assets/art/hero-gok-dar.webp?url';
+import aracDar from '../assets/art/hero-arac-dar.webp?url';
+import olcu from '../assets/art/hero.json';
+import atolye from '../assets/art/masa.webp';
+import kumas from '../assets/art/kumas.webp';
+import ufuk from '../assets/art/ufuk.webp';
+import tesis from '../assets/art/tesis.webp';
+import '../styles/pages/home.css';
 
-<style is:global>
-  * { box-sizing: border-box; margin: 0; }
-  html, body { background: #000; }
-  .acilis { position: relative; height: 100svh; overflow: hidden; }
-  .sahne, .sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .duragan { background: center / cover no-repeat; filter: brightness(.42) saturate(1.6); }
-  h1 {
-    position: absolute; inset-inline: 0; bottom: 5.5svh; padding-inline: 5vw;
-    font: 600 min(8.6vw, 14.5svh)/.95 'Grenze', serif; letter-spacing: -.012em;
-    text-align: center; text-wrap: balance; color: #e9d9cf;
-  }
-  @media (max-width: 700px) { h1 { font-size: 17.5vw; bottom: 19svh; } }
-</style>
+const av = async (src: any, width: number, format: any, quality: number) => (await getImage({ src, width, format, quality })).src;
+const [d1, d2, d3, m1, m2, dw, mw] = await Promise.all([
+  av(hero, 1440, 'avif', 60), av(hero, 1920, 'avif', 60), av(hero, 2400, 'avif', 58),
+  av(heroDar, 700, 'avif', 58), av(heroDar, 1100, 'avif', 56), av(hero, 1920, 'webp', 76), av(heroDar, 900, 'webp', 74),
+]);
+const gl = JSON.stringify({
+  genis: { gok, arac, x: 0, w: 1, ust: olcu.ust },
+  dar: { gok: gokDar, arac: aracDar, x: olcu.darX, w: olcu.darW, ust: olcu.ust },
+});
+const leads = team.filter((m) => m.lead).slice(0, 4);
+---
+<Base title="Alacakaranlık · Zifir, Savaşan İHA Takımı" description="TOBB ETÜ Alacakaranlık, TEKNOFEST 2027 Savaşan İHA takımı. Otonom İHA'mız Zifir ile gökyüzünün en sessiz, en hızlı gölgesi olmaya geliyoruz.">
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 1/1)" imagesrcset={`${d1} 1440w, ${d2} 1920w, ${d3} 2400w`} imagesizes="max(100vw, 150vh)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 1/1)" imagesrcset={`${m1} 700w, ${m2} 1100w`} imagesizes="120vw" fetchpriority="high" />
+  </Fragment>
+
+  <section class="hero" id="hero" data-gl={gl} aria-labelledby="zifir-baslik">
+    <picture class="hero__art">
+      <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset={`${m1} 700w, ${m2} 1100w`} sizes="120vw" width={heroDar.width} height={heroDar.height} />
+      <source media="(max-aspect-ratio: 1/1)" srcset={mw} width={heroDar.width} height={heroDar.height} />
+      <source type="image/avif" srcset={`${d1} 1440w, ${d2} 1920w, ${d3} 2400w`} sizes="max(100vw, 150vh)" />
+      <img src={dw} width={hero.width} height={hero.height} alt="Üstü örtülü Zifir, alacakaranlıkta tam karşıdan. İllüstrasyon." fetchpriority="high" />
+    </picture>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__text" id="hero-text">
+      <p class="t-label hero__label">TEKNOFEST 2027 · SAVAŞAN İHA</p>
+      <h1 class="t-hero worn" id="zifir-baslik"><span class="doku">Zifir</span></h1>
+      <p class="hero__slogan">Alacakaranlıkta doğuyor.</p>
+    </div>
+    <div class="hero__foot">
+      <p>Tasarım yakında açıklanacak.</p>
+      <a href="#destekciler" class="hero__scroll"><span>Keşfet</span><Icon name="asagi" /></a>
+    </div>
+  </section>
+
+  <section class="section support" id="destekciler" aria-labelledby="d-baslik">
+    <div class="wrap grid">
+      <h2 class="t-section worn support__title" id="d-baslik" data-reveal="mask">Geleceğe birlikte yön verelim.</h2>
+      {sponsors.length > 0 ? (
+        <ul class="support__logos">{sponsors.map((s: any) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.logo.src} alt={s.name} loading="lazy" /></a></li>)}</ul>
+      ) : (
+        <div class="support__text" data-reveal style="--d:2">
+          <p class="t-lead">Bu yolculuğun ilk destekçisi siz olun. Markanızı sıfırdan yükselen bir takımın hikâyesine yazın; logonuz burada, İHA’nın üzerinde ve sahada yer alsın.</p>
+          <TextLink href="/sponsorluk#paketler">Tüm paketleri gör</TextLink>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section mission" aria-labelledby="m-baslik">
+    <Art src={atolye} class="mission__art" sizes="(max-width:900px) 100vw, 66vw" parallax="0.07" pos="60% 50%" />
+    <div class="wrap grid">
+      <div class="mission__text">
+        <p class="t-label" data-reveal>MİSYONUMUZ</p>
+        <h2 class="t-section worn" id="m-baslik" data-reveal="mask" style="--d:1">Gökyüzünde üstünlük</h2>
+        <p class="t-lead" data-reveal style="--d:3">Yeni kurulan bir takımız; henüz çizdiğimiz her hat gizli. Ama hedefimiz net: otonom hava muharebesinde Zifir ile gökyüzünün en sessiz, en hızlı gölgesi olmak.</p>
+        <div data-reveal style="--d:4"><TextLink href="/hakkimizda">Hikâyemizi oku</TextLink></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tease" id="zifir" aria-labelledby="z-baslik">
+    <Art src={kumas} class="tease__art" sizes="(max-width:900px) 100vw, 70vw" parallax="0.06" pos="35% 50%" />
+    <div class="wrap grid">
+      <div class="tease__text">
+        <h2 class="t-hero worn" id="z-baslik" data-reveal="mask">Zifir</h2>
+        <p class="t-lead" data-reveal style="--d:2">{intro}</p>
+        <ul class="tease__caps" data-reveal style="--d:3">
+          {capabilities.map((c) => <li>{c.name}</li>)}
+        </ul>
+        <div data-reveal style="--d:4"><Btn href="/zifir">Zifir’i Keşfet</Btn></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section race" aria-labelledby="y-baslik">
+    <Art src={ufuk} class="fade-tb race__art" pos="50% 70%" />
+    <div class="wrap">
+      <div class="race__head">
+        <h2 class="t-section worn" id="y-baslik" data-reveal="mask">Finallere giden yol</h2>
+        <p data-reveal style="--d:2">Savaşan İHA kategorisinde İHA’lar birbirini otonom olarak bulur ve kilitlenir. Bizim takvimimiz altı durak.</p>
+      </div>
+      <ol class="route" data-reveal>
+        {roadmap.map((r) => (
+          <li data-state={r.state}>
+            <span class="route__dot" aria-hidden="true"></span>
+            <strong>{r.name}</strong>
+            <span class="route__meta">{[r.when, stateLabel[r.state as 'done']].filter(Boolean).join(', ')}</span>
+          </li>
+        ))}
+      </ol>
+      <div data-reveal><TextLink href="/zifir#yarisma">Yarışmanın ayrıntıları</TextLink></div>
+    </div>
+  </section>
+
+  <section class="section crew" aria-labelledby="e-baslik">
+    <div class="wrap grid">
+      <div class="crew__text">
+        <h2 class="t-section worn" id="e-baslik" data-reveal="mask">Örtünün arkasındakiler</h2>
+        <p class="t-lead" data-reveal style="--d:2">Zifir’i tasarlayan, kodlayan ve uçuracak olan ekip. Dört departman, tek bir takım.</p>
+        <div data-reveal style="--d:3"><Btn href="/takim" kind="secondary">Ekibi Tanı</Btn></div>
+      </div>
+      <ul class="crew__list">
+        {leads.map((m, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <Portrait id={m.id} name={m.name} width={i === 0 ? 620 : 420} />
+            <strong>{m.name}</strong>
+            <span>{m.role}</span>
+          </li>
+        ))}
+        <li class="crew__more" data-reveal style="--d:4"><a href="/takim"><b class="num">+{team.length - leads.length}</b><span>kişi daha</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="call" aria-labelledby="c-baslik">
+    <Art src={tesis} class="fade-tb" parallax="0.05" pos="50% 100%" />
+    <canvas class="dust" data-dust="14" aria-hidden="true"></canvas>
+    <div class="wrap call__in">
+      <h2 class="t-hero worn" id="c-baslik" data-reveal="mask">Birlikte havalanalım.</h2>
+      <p class="t-lead" data-reveal style="--d:2">Henüz yolun başındayız. Bu, bir destekçi için hikâyenin en değerli yeri demek.</p>
+      <div data-reveal style="--d:3"><Btn href="/sponsorluk#iletisim">Sponsor Ol</Btn></div>
+    </div>
+  </section>
+
+  <script>
+    import { mountHero } from '../scripts/hero.js';
+    import { small, still } from '../scripts/loop.js';
+    const host = document.getElementById('hero')!;
+    mountHero(host).then((h) => { (window as any).sahne = h; }, () => {});
+    // başlık arka plandan biraz daha hızlı kayar
+    const text = document.getElementById('hero-text')!;
+    if (!still && !small) addEventListener('scroll', () => { if (scrollY < innerHeight) text.style.transform = `translate3d(0,${(-scrollY * 0.12).toFixed(1)}px,0)`; }, { passive: true });
+  </script>
+</Base>
