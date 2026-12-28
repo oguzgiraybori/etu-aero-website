@@ -10,7 +10,6 @@
   "dependencies": {
     "@fontsource/alegreya-sans": "^6.0.1",
     "@fontsource/grenze": "^6.0.1",
-    "astro": "^7.5.3",
-    "three": "^0.188.0"
+    "astro": "^7.5.3"
   }
 }
