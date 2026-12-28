@@ -1,0 +1,26 @@
+@keyframes belir { from { opacity: 0; } }
+@keyframes yuksel { from { opacity: 0; transform: translateY(14px); } }
+
+/* Sayfa geçişi tarayıcının kendi özelliğiyle. Gökyüzü ayrı katman olarak karışır; desteklenmeyen yerde bağlantılar normal çalışır. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .sky { view-transition-name: gok; }
+  ::view-transition { background: var(--night-900); }
+  ::view-transition-old(root) { animation: git .18s var(--ease-exit) both; }
+  ::view-transition-new(root) { animation: gel .4s .16s var(--ease-out) both; }
+  ::view-transition-group(gok) { animation-duration: .45s; }
+  ::view-transition-old(gok), ::view-transition-new(gok) { height: 100%; object-fit: cover; animation-duration: .45s; }
+  @keyframes git { to { opacity: 0; } }
+  @keyframes gel { from { opacity: 0; } }
+
+  /* Yalnız JS çalışıyorsa gizlenir; her öğe bir kez belirir. */
+  .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); transition-delay: calc(var(--d, 0) * 60ms); }
+  .js [data-reveal='baslik'] { transform: none; letter-spacing: .034em; transition: opacity .9s var(--ease-soft), letter-spacing .95s var(--ease-out); }
+  .js [data-reveal='gorsel'] { opacity: .85; transform: scale(1.018); transition-duration: .95s; }
+  .js [data-reveal='isik'] { transform: none; transition-duration: .9s; }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js [data-reveal='baslik'].is-in { letter-spacing: .012em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
