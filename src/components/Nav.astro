@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import { nav } from '../data/site.js';
 import symbol from '../assets/brand/symbol.svg';
 import wordmark from '../assets/brand/wordmark.svg';
-import gece from '../assets/art/gece.webp';
+import gok from '../assets/nocturne/gok/gok-4-dar.webp?url';
+import Isik from './Isik.astro';
 import Icon from './Icon.astro';
 import Btn from './Btn.astro';
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -16,14 +16,15 @@ const cur = (h: string) => (h === here || (here === '/index' && h === '/') ? 'pa
       <img src={wordmark.src} alt="" width="415" height="27" />
     </a>
     <nav class="nav__links" aria-label="Ana menü">
-      {nav.map((l) => <a class="firca" href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+      {nav.map((l) => <a class="isikli" href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
     </nav>
     <Btn href="/sponsorluk#iletisim" small arrow={false}>Sponsor Ol</Btn>
     <button class="nav__toggle" id="menu-ac" aria-label="Menüyü aç" aria-haspopup="dialog"><Icon name="menu" /></button>
   </div>
 </header>
 <dialog class="menu" id="menu" aria-label="Menü">
-  <Image class="menu__bg" src={gece} alt="" width={900} loading="lazy" />
+  <img class="menu__bg" data-src={gok} alt="" />
+  <Isik x={16} y={88} r={9} s={15} /><Isik x={27} y={89.500} r={7} s={11} /><Isik x={84} y={87} r={10} s={18} />
   <div class="menu__in">
     <div class="menu__top">
       <a class="brand" href="/" aria-label="Alacakaranlık, ana sayfa"><img src={symbol.src} alt="" width="420" height="244" /><img src={wordmark.src} alt="" width="415" height="27" /></a>

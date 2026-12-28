@@ -1,33 +1,37 @@
 .btn {
-  --bg: var(--ember-400); --fg: var(--night-950); --bd: transparent;
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-  min-height: 54px; padding: 0 26px; border-radius: var(--radius);
-  font: 700 16px/1.2 var(--font-body); color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--bd);
-  transition: background-color .2s, border-color .2s, transform .2s var(--ease-out), box-shadow .3s, color .2s;
+  --bg: var(--accent-primary); --fg: var(--night-850); --bd: transparent;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 54px; padding: 0 28px; border: 1px solid var(--bd); border-radius: var(--radius);
+  font: 700 16px/1.2 var(--font-body); color: var(--fg); background: var(--bg);
+  transition: background-color .24s var(--ease-soft), border-color .24s, color .24s, transform .24s var(--ease-out), box-shadow .3s;
 }
 .btn .ok { width: 18px; height: 18px; flex: none; transition: transform .24s var(--ease-out); }
-.btn:active { transform: translateY(1px) scale(.985); }
-.btn--secondary { --bg: rgb(11 24 42 / .5); --fg: var(--text-primary); --bd: rgb(129 152 176 / .42); }
-.btn--small { min-height: 46px; padding: 0 20px; font-size: 15px; }
+.btn--secondary { --bg: rgb(7 14 27 / .5); --fg: var(--text-primary); --bd: rgb(128 153 188 / .42); }
+.btn--small { min-height: 48px; padding: 0 24px; font-size: 15px; }
 .btn[disabled], .btn[aria-disabled='true'] { opacity: .45; pointer-events: none; }
+.btn[aria-busy='true'] { pointer-events: none; opacity: .7; }
+.btn.is-ok { --bd: var(--starlight-300); --fg: var(--starlight-100); }
+.btn.is-hata { --bd: var(--horizon-500); --fg: var(--horizon-200); }
 @media (hover: hover) {
-  .btn:hover { --bg: var(--ember-300); transform: translateY(-2px); box-shadow: 0 14px 34px -16px rgb(229 141 112 / .55); }
+  .btn:hover { --bg: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(245 161 126 / .5); }
   .btn:hover .ok { transform: translateX(4px); }
-  .btn--secondary:hover { --bg: rgb(53 50 71 / .75); --bd: var(--ember-400); box-shadow: none; }
+  .btn--secondary:hover { --bg: rgb(32 55 100 / .42); --bd: var(--horizon-300); box-shadow: none; }
 }
+.btn:active { transform: scale(.985); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
-.link {
-  position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
-  font-weight: 700; color: var(--text-primary); transition: color .2s;
+/* Metin bağlantısı ve menü bağlantısı: uçlara doğru sönen ince ışık çizgisi */
+.link { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; color: var(--text-primary); transition: color .18s; }
+.link .ok { width: 17px; height: 17px; flex: none; color: var(--accent-primary); transition: transform .22s var(--ease-out); }
+.isikli { position: relative; }
+.link::after, .isikli::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: 7px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-primary) 22% 78%, transparent);
+  opacity: 0; transform: scaleX(.35); transition: transform .22s var(--ease-out), opacity .18s;
 }
-.link .ok { width: 17px; height: 17px; flex: none; color: var(--ember-400); transition: transform .22s var(--ease-out); }
-.link::after, .firca::after {
-  content: ''; position: absolute; left: 0; bottom: 4px; width: 100%; height: 5px; background: var(--ember-400);
-  -webkit-mask: var(--doku-cizgi) left center / 100% 100% no-repeat; mask: var(--doku-cizgi) left center / 100% 100% no-repeat;
-  transform: scaleX(0); transform-origin: left; transition: transform .22s var(--ease-out);
+@media (hover: hover) {
+  .link:hover { color: var(--accent-hover); }
+  .link:hover::after, .isikli:hover::after { opacity: 1; transform: none; }
+  .link:hover .ok { transform: translateX(4px); }
 }
-@media (hover: hover) { .link:hover { color: var(--ember-200); } .link:hover::after { transform: none; } .link:hover .ok { transform: translateX(4px); } }
 @media (max-width: 520px) { .btn-row .btn { width: 100%; } }
