@@ -1,19 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Art from '../components/Art.astro';
-import gece from '../assets/art/gece.webp';
-import gok from '../assets/art/oyun-gok.webp?url';
-import bulut from '../assets/art/oyun-bulut.webp?url';
-import dag from '../assets/art/oyun-dag.webp?url';
+import { Image } from 'astro:assets';
+import gok from '../assets/nocturne/sahne/oyun.webp?url';
+import bulut from '../assets/nocturne/doku/bulut.webp?url';
+import omuz from '../assets/nocturne/sahne/omuz.webp';
 import '../styles/pages/game.css';
 ---
-<Base title="Test Uçuşu · Alacakaranlık" description="Alacakaranlık Savaşan İHA takımının mini uçuş oyunu. Drone dalgalarını püskürt, bossları yen, yeteneklerini seç.">
+<Base time={0.72} title="Test Uçuşu · Alacakaranlık" description="Alacakaranlık Savaşan İHA takımının mini uçuş oyunu. Drone dalgalarını püskürt, bossları yen, yeteneklerini seç.">
   <section class="game" aria-labelledby="o-baslik">
-    <Art src={gece} eager class="fade-b" />
     <div class="wrap game__in">
       <div class="game__text">
-        <h1 class="t-hero worn" id="o-baslik"><span class="doku">Test Uçuşu</span></h1>
+        <h1 class="t-hero" id="o-baslik">Test Uçuşu</h1>
         <p class="t-lead">Gelen drone dalgalarını püskürt, üsse ulaşmalarına izin verme.</p>
         <dl class="keys">
           <div><dt><kbd>←</kbd> <kbd>→</kbd> ya da <kbd>A</kbd> <kbd>D</kbd></dt><dd>Hareket</dd></div>
@@ -30,9 +28,10 @@ import '../styles/pages/game.css';
           <div class="hud__end"><span>Can</span><b class="lives" id="lives" role="img" aria-label="3 can"><i></i><i></i><i></i></b></div>
           <button id="pause" class="hud__pause" aria-label="Duraklat ya da devam et" disabled><Icon name="duraklat" /></button>
         </div>
-        <div class="stage" data-gok={gok} data-bulut={bulut} data-dag={dag}>
+        <div class="stage" data-gok={gok} data-bulut={bulut}>
           <canvas id="game" aria-label="Oyun alanı" role="img"></canvas>
           <div class="overlay" id="overlay">
+            <Image src={omuz} alt="" width={900} class="ov-bg" />
             <div class="ov-kicker" id="ovKicker"></div>
             <h2 id="ovTitle">Kalkışa hazır</h2>
             <p id="ovText"></p>

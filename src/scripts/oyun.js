@@ -14,7 +14,7 @@ fitCanvas();
 new ResizeObserver(fitCanvas).observe(canvas);
 
 // ---- renkler: site paletinin oyun tonları ----
-const C = { cyan:'#dbe7f1', red:'#f2a184', shot:'#f1eee8', ebolt:'#ff9d78' };
+const C = { cyan:'#d6dfec', red:'#f5a17e', shot:'#f0f1f2', ebolt:'#ffa67f' };
 
 // ---- çarpışma ölçüleri (ilk sürümdeki sprite boyutlarıyla aynı) ----
 const IW = 22, IH = 16, SW = 22, SH = 14, BOSS_W = 45, BOSS_H = 24;
@@ -189,19 +189,21 @@ const ovBtns  = document.getElementById('ovBtns');
 
 // generic screen renderer. buttons: [{label, desc?, cls?, onClick}]
 function showScreen(opt){
+  overlay.dataset.ekran = opt.id || '';
   ovKicker.textContent = opt.kicker || '';
   ovTitle.className = opt.cls || '';
   ovTitle.textContent = opt.title || '';
   ovText.innerHTML = opt.text || '';
   ovBtns.innerHTML = '';
   (opt.buttons || []).forEach(b => {
-    const el = document.createElement('button');
-    el.className = 'btn' + (b.cls ? ' '+b.cls : ''); el.type = 'button';
+    const el = document.createElement(b.href ? 'a' : 'button');
+    el.className = 'btn' + (b.cls ? ' '+b.cls : '');
+    if(b.href) el.href = b.href; else el.type = 'button';
     if(b.desc){ el.classList.add('reward');
       el.innerHTML = '<span class="rb-t"></span><span class="rb-d"></span>';
       el.children[0].textContent = b.label; el.children[1].textContent = b.desc;
     } else { el.textContent = b.label; }
-    el.addEventListener('click', b.onClick);
+    if(b.onClick) el.addEventListener('click', b.onClick);
     ovBtns.appendChild(el);
   });
   overlay.classList.remove('hidden');
@@ -209,7 +211,7 @@ function showScreen(opt){
 function hideOverlay(){ overlay.classList.add('hidden'); }
 
 function showMenu(){
-  showScreen({ title:'Kalkışa hazır',
+  showScreen({ id:'menu', title:'Kalkışa hazır',
     text:'Dört bölüm, dört boss. Her bölümde iki dalga drone, sonra bir boss. Bossu yen, yetenek seç, ilerle.',
     buttons:[{ label:'Uçuşa Başla', onClick:startGame }] });
 }
@@ -224,8 +226,8 @@ function startGame(){
 
 function togglePause(){
   if(state==='play'){ state='pause';
-    showScreen({ title:'Duraklatıldı', text:'P tuşuyla da devam edebilirsin.',
-      buttons:[{ label:'Devam Et', onClick:togglePause }] });
+    showScreen({ id:'dur', title:'Duraklatıldı', text:'P tuşuyla da devam edebilirsin.',
+      buttons:[{ label:'Devam Et', onClick:togglePause }, { label:'Yeniden Başlat', cls:'btn--secondary', onClick:startGame }, { label:'Ana Sayfa', cls:'btn--secondary', href:'/' }] });
   } else if(state==='pause'){ state='play'; hideOverlay(); }
 }
 
@@ -361,7 +363,7 @@ function shotLanded(sh, x, y){
 function shotMissed(sh){ if(ab.orin && !sh.counted) comboHits = 0; }
 function orinExplode(x, y){
   const R=28;
-  for(let k=0;k<16;k++) spawnBurst(x, y, k%2 ? '#ffd166' : C.cyan);
+  for(let k=0;k<16;k++) spawnBurst(x, y, k%2 ? '#ffc09b' : C.cyan);
   for(const v of invaders){ if(v.alive){ const dx=(v.x+v.w/2)-x, dy=(v.y+v.h/2)-y;
     if(dx*dx+dy*dy < R*R){ v.alive=false; score+=(ROWS-v.row)*10; spawnBurst(v.x+v.w/2, v.y+v.h/2, C.red); } } }
   if(boss && Math.abs(x-boss.x)<boss.w/2+R && Math.abs(y-(boss.y+boss.h/2))<boss.h/2+R){
@@ -388,8 +390,8 @@ function showChapterCard(){
 function finishWin(){
   state='win'; uav=null; cine=null; fade=0;
   showScreen({ cls:'win', title:'Uçuş tamamlandı',
-    text:'Dört bölüm de temizlendi. Skor: '+score,
-    buttons:[{ label:'Tekrar Oyna', onClick:startGame }] });
+    text:'Dört bölüm de temizlendi.<b class="ov-skor">'+score+'</b>Son skor',
+    buttons:[{ label:'Tekrar Oyna', onClick:startGame }, { label:'Ana Sayfa', cls:'btn--secondary', href:'/' }] });
 }
 
 function updateCine(){
@@ -556,7 +558,7 @@ function update(){
       if(invuln>0){ ebolts.splice(i,1); continue; }             // dash / kamikaze i-frames
       ebolts.splice(i,1);
       if(fxActive('shield')){ spawnBurst(b.x, b.y, C.cyan); }               // (legacy timed powerup)
-      else if(armorHp>0){ armorHp--; momentum=0; spawnBurst(player.x, player.y, '#8ff0ff'); }  // armor soaks it
+      else if(armorHp>0){ armorHp--; momentum=0; spawnBurst(player.x, player.y, '#d6dfec'); }  // armor soaks it
       else { momentum=0; loseLife(false); if(state!=='play') return; break; } // loseLife() clears ebolts -> stop iterating
     }
   }
@@ -580,8 +582,8 @@ function loseLife(overrun){
   if(lives<=0 || overrun){
     state='over';
     showScreen({ cls:'lose', title: overrun?'Üs düştü':'Uçuş sona erdi',
-      text:'Skor '+score+', bölüm '+(level+1)+'.',
-      buttons:[{ label:'Yeniden Başla', onClick:startGame }] });
+      text:'Bölüm '+(level+1)+'<b class="ov-skor">'+score+'</b>Son skor',
+      buttons:[{ label:'Yeniden Dene', onClick:startGame }, { label:'Ana Sayfa', cls:'btn--secondary', href:'/' }] });
   }
 }
 
@@ -641,13 +643,13 @@ const BASE = { speed:2.1, fireDelay:16, bulletSpeed:3.4, damage:1 };
 //   dur        -> effect duration in SECONDS (timed effects)
 //   instant    -> fires onPick() immediately, no timer (e.g. heal)
 const POWERUPS = {
-  SPEED:  { letter:'S', color:'#38e0ff', label:'MOTOR',       dur:8,  mod:{ speed:+1.1 } },
-  RAPID:  { letter:'R', color:'#ffd166', label:'SERİ ATIŞ',   dur:7,  mod:{ fireDelay:-8 } },
-  DAMAGE: { letter:'D', color:'#ff5964', label:'AĞIR HASAR',  dur:10, mod:{ damage:+2 } },
-  BULLET: { letter:'B', color:'#b56bff', label:'HIZLI MERMİ', dur:10, mod:{ bulletSpeed:+1.8 } },
-  MULTI:  { letter:'M', color:'#4dff88', label:'ÜÇLÜ ATIŞ',   dur:8,  spread:3 },
-  SHIELD: { letter:'K', color:'#8ff0ff', label:'KALKAN',      dur:6,  shield:true },
-  HEALTH: { letter:'H', color:'#4dff88', label:'ONARIM',      instant:true, onPick(){ addLife(1); } }
+  SPEED:  { letter:'S', color:'#acbed8', label:'MOTOR',       dur:8,  mod:{ speed:+1.1 } },
+  RAPID:  { letter:'R', color:'#ffc09b', label:'SERİ ATIŞ',   dur:7,  mod:{ fireDelay:-8 } },
+  DAMAGE: { letter:'D', color:'#d97861', label:'AĞIR HASAR',  dur:10, mod:{ damage:+2 } },
+  BULLET: { letter:'B', color:'#8099bc', label:'HIZLI MERMİ', dur:10, mod:{ bulletSpeed:+1.8 } },
+  MULTI:  { letter:'M', color:'#f0f1f2', label:'ÜÇLÜ ATIŞ',   dur:8,  spread:3 },
+  SHIELD: { letter:'K', color:'#d6dfec', label:'KALKAN',      dur:6,  shield:true },
+  HEALTH: { letter:'H', color:'#f0f1f2', label:'ONARIM',      instant:true, onPick(){ addLife(1); } }
 };
 const DROP_TYPES = Object.keys(POWERUPS);
 const DROP_CHANCE = 0;      // grunts drop nothing — power-ups come only from boss rewards
@@ -704,37 +706,34 @@ function updatePowerups(){
 
 // ---- çizim ----
 const load = src => { const i = new Image(); i.src = src; return i; };
-const skyImg = load(art.gok), cloudImg = load(art.bulut), ridgeImg = load(art.dag);
+const skyImg = load(art.gok), cloudImg = load(art.bulut);
 const ok = i => i.complete && i.naturalWidth > 0;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const motes = Array.from({ length: 16 }, (_, i) => ({ x:Math.random()*W, y:Math.random()*H, z:Math.random(), warm:i%4===0 }));
+// sabit tohumlu yıldızlar: x, y, yarıçap, parlaklık, faz
+const stars = Array.from({ length: 26 }, (_, i) => { const f = n => { const v = Math.sin((i+1)*n)*43758.5453; return v-Math.floor(v); }; return [f(12.9)*W, f(78.2)*H*0.62, 0.3+f(37.7)*0.45, 0.25+f(51.3)*0.45, f(9.1)*6.28]; });
+const lamps = [[40,0.812,1],[53,0.818,0.6],[168,0.806,0.7],[229,0.815,1],[243,0.821,0.6]];
 let sky = 0;
 
-// 1 gökyüzü, 2 ufuk ışığı, 3 sırtlar, 4 bulutlar, 5 parçacıklar
+// 1 gece göğü ve sırtlar, 2 yıldızlar, 3 yavaş bulut siluetleri, 4 uzak ışıklar. Hepsi düşük kontrast, düşük hareket.
 function drawBackdrop(){
   if(!calm && state!=='pause') sky += 1;
-  ctx.fillStyle = '#0b182a'; ctx.fillRect(0,0,W,H);
-  if(ok(skyImg)){ const h = W*skyImg.naturalHeight/skyImg.naturalWidth; ctx.drawImage(skyImg, 0, 0, W, Math.max(h,H)); }
-  const g = ctx.createLinearGradient(0, H*0.45, 0, H);
-  g.addColorStop(0,'rgba(201,117,92,0)'); g.addColorStop(0.72,'rgba(201,117,92,.20)'); g.addColorStop(1,'rgba(201,117,92,.02)');
-  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
-  if(ok(ridgeImg)){ const w = W*1.12, h = w*ridgeImg.naturalHeight/ridgeImg.naturalWidth, dx = (player.x/W-0.5)*-10; ctx.drawImage(ridgeImg, -W*0.06+dx, H-h+2, w, h); }
+  ctx.fillStyle = '#070e1b'; ctx.fillRect(0,0,W,H);
+  if(ok(skyImg)){ const k = Math.max(W*1.05/skyImg.naturalWidth, H/skyImg.naturalHeight), w = skyImg.naturalWidth*k, h = skyImg.naturalHeight*k; ctx.drawImage(skyImg, (W-w)/2 + (0.5-player.x/W)*6, H-h, w, h); }
+  ctx.fillStyle = '#dce6f4';
+  for(const [x,y,r,a,p] of stars){ ctx.globalAlpha = a*(calm?1:1+0.1*Math.sin(sky*0.012+p)); ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); }
   if(ok(cloudImg)){
-    const w = W*1.5, h = w*cloudImg.naturalHeight/cloudImg.naturalWidth;
-    for(const [v,a,off] of [[0.10,.30,0],[0.17,.42,0.55]]){
-      const span = H+h, y = ((sky*v + off*span) % span) - h;
-      ctx.globalAlpha = a; ctx.drawImage(cloudImg, off ? -W*0.42 : -W*0.08, y, w, h);
+    const w = W*1.7, h = w*cloudImg.naturalHeight/cloudImg.naturalWidth;
+    for(const [v,a,y,off] of [[0.018,.20,0.30,0],[0.030,.26,0.52,0.5]]){
+      const span = w+W, x = ((sky*v + off*span) % span) - w;
+      ctx.globalAlpha = a; ctx.drawImage(cloudImg, x, H*y, w, h);
     }
-    ctx.globalAlpha = 1;
   }
-  for(const m of motes){
-    if(!calm && state!=='pause'){ m.y += 0.25+m.z*0.7; m.x += 0.12; if(m.y>H+4){ m.y=-4; m.x=Math.random()*W; } if(m.x>W+4) m.x=-4; }
-    ctx.globalAlpha = 0.12+m.z*0.25; ctx.fillStyle = m.warm ? '#f6b497' : '#8198b0';
-    ctx.fillRect(m.x, m.y, 0.8, 2+m.z*3);
+  for(const [x,y,r] of lamps){
+    ctx.globalAlpha = 0.10; ctx.fillStyle = '#ed906f'; ctx.beginPath(); ctx.arc(x,H*y,3.4*r,0,7); ctx.fill();
+    ctx.globalAlpha = 0.75; ctx.fillStyle = '#ffd9b8'; ctx.beginPath(); ctx.arc(x,H*y,0.55*r,0,7); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  // oyun nesneleri okunaklı kalsın diye hafif karartma
-  ctx.fillStyle = 'rgba(6,12,20,.26)'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = 'rgba(3,6,13,.22)'; ctx.fillRect(0,0,W,H);
 }
 
 const poly = (pts, fill) => { ctx.fillStyle = fill; ctx.beginPath(); pts.forEach(([x,y],i)=> i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.closePath(); ctx.fill(); };
@@ -744,40 +743,40 @@ const at = (x,y,fn) => { ctx.save(); ctx.translate(x,y); fn(); ctx.restore(); };
 // Oyuncu: temsili bir kâğıt uçak biçimi, Zifir'in tasarımı değil.
 function drawCraft(x, y, lit){
   at(x, y, ()=>{
-    const wing = [[0,0],[11,11.500],[4,10],[0,12]], light = lit ? '#ffffff' : '#f1eee8', shade = lit ? '#dbe7f1' : '#9db1c6';
+    const wing = [[0,0],[11,11.500],[4,10],[0,12]], light = lit ? '#ffffff' : '#f0f1f2', shade = lit ? '#d6dfec' : '#acbed8';
     poly(wing, light); poly(mirror(wing), shade);
-    poly([[0,2],[1.700,11],[0,14],[-1.700,11]], '#354f6c');
-    poly([[0,3],[1,8],[0,9],[-1,8]], '#f2a184');
+    poly([[0,2],[1.700,11],[0,14],[-1.700,11]], '#314a78');
+    poly([[0,3],[1,8],[0,9],[-1,8]], '#f5a17e');
   });
 }
 function drawInvader(v){
   const flap = Math.sin(animTick*0.14 + v.x*0.05)*1.200, lead = v.row===0;
   at(v.x+v.w/2, v.y+v.h/2, ()=>{
-    const a = lead ? '#f9c7aa' : '#e58d70', b = lead ? '#e58d70' : '#a95547';
+    const a = lead ? '#ffc09b' : '#ed906f', b = lead ? '#ed906f' : '#ad605b';
     const wing = [[0,-3],[11,-6+flap],[8,1],[3,3.500],[0,7]];
     poly(mirror(wing), a); poly(wing, b);
-    poly([[0,-5],[3,0],[0,5],[-3,0]], '#3d2433'); poly([[0,-1.500],[1.500,0],[0,1.500],[-1.500,0]], '#f9e3d2');
+    poly([[0,-5],[3,0],[0,5],[-3,0]], '#393451'); poly([[0,-1.500],[1.500,0],[0,1.500],[-1.500,0]], '#ffe3c8');
   });
 }
 function drawBoss(){
   const b = boss, hit = b.hit>0;
   at(b.x, b.y+b.h/2, ()=>{
     const w = [[0,-9],[13,-12],[22.500,-3],[18,3],[9,3],[5,12],[0,8]];
-    poly(mirror(w), hit ? '#ffffff' : '#f2a184'); poly(w, hit ? '#ffffff' : '#a95547');
-    poly([[0,-7],[7,-2],[0,7],[-7,-2]], '#2b1a28');
-    for(const x of [-14,14]) poly([[x,-6],[x+3,-3],[x,0],[x-3,-3]], '#2b1a28');
-    poly([[0,-3.500],[2.500,-1],[0,1.500],[-2.500,-1]], '#f9e3d2');
+    poly(mirror(w), hit ? '#ffffff' : '#ed906f'); poly(w, hit ? '#ffffff' : '#894f56');
+    poly([[0,-7],[7,-2],[0,7],[-7,-2]], '#1d203a');
+    for(const x of [-14,14]) poly([[x,-6],[x+3,-3],[x,0],[x-3,-3]], '#1d203a');
+    poly([[0,-3.500],[2.500,-1],[0,1.500],[-2.500,-1]], '#ffe3c8');
   });
   const bw = W-40, pct = Math.max(0, b.hp/b.maxHp);
-  ctx.fillStyle = 'rgba(6,12,20,.6)'; ctx.fillRect(19, 7, bw+2, 6);
-  ctx.fillStyle = 'rgba(241,238,232,.18)'; ctx.fillRect(20, 8, bw, 4);
-  ctx.fillStyle = pct>0.5 ? '#f1eee8' : '#f2a184'; ctx.fillRect(20, 8, bw*pct, 4);
+  ctx.fillStyle = 'rgba(3,6,13,.6)'; ctx.fillRect(19, 7, bw+2, 6);
+  ctx.fillStyle = 'rgba(240,241,242,.18)'; ctx.fillRect(20, 8, bw, 4);
+  ctx.fillStyle = pct>0.5 ? '#f0f1f2' : '#f5a17e'; ctx.fillRect(20, 8, bw*pct, 4);
 }
 
 function drawPowerups(){
   for(const p of powerups){
     const def = POWERUPS[p.type];
-    at(p.x, p.y, ()=>{ poly([[0,-8],[8,0],[0,8],[-8,0]], def.color); ctx.fillStyle='#091322'; ctx.font="800 9px 'Barlow Condensed'"; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(def.letter,0,.5); });
+    at(p.x, p.y, ()=>{ poly([[0,-8],[8,0],[0,8],[-8,0]], def.color); ctx.fillStyle='#070e1b'; ctx.font="700 8px 'Sora Variable'"; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(def.letter,0,.5); });
   }
 }
 function drawFxHud(){
@@ -786,43 +785,43 @@ function drawFxHud(){
     const def = POWERUPS[f.type]; ctx.fillStyle = def.color; ctx.fillRect(cx, H-4, 14*(f.remaining/Math.round(def.dur*60)), 2); cx += 18;
   }
 }
-function ring(r, a){ ctx.strokeStyle = '#dbe7f1'; ctx.lineWidth = 1.2; ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(player.x, player.y+player.h/2, r, 0, Math.PI*2); ctx.stroke(); ctx.globalAlpha = 1; }
+function ring(r, a){ ctx.strokeStyle = '#d6dfec'; ctx.lineWidth = 1.2; ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(player.x, player.y+player.h/2, r, 0, Math.PI*2); ctx.stroke(); ctx.globalAlpha = 1; }
 function drawShield(){ if(fxActive('shield')) ring(16, 0.45 + 0.35*Math.sin(animTick*0.3)); }
 
 function drawPlayer(){
   const px = player.x, py = player.y;
   if(kami || dashTime>0){
-    ctx.globalAlpha = 0.35; ctx.fillStyle = '#f6b497';
+    ctx.globalAlpha = 0.35; ctx.fillStyle = '#ffc09b';
     for(let s=1;s<=4;s++) ctx.fillRect(px-2.5+s*.4, py + player.h + s*4, 5-s*.8, 2);
     ctx.globalAlpha = 1;
   }
-  for(let a=0;a<armorHp;a++) at(px-6+a*6, py-5, ()=>poly([[0,-2],[2,0],[0,2],[-2,0]], '#dbe7f1'));
+  for(let a=0;a<armorHp;a++) at(px-6+a*6, py-5, ()=>poly([[0,-2],[2,0],[0,2],[-2,0]], '#d6dfec'));
   drawCraft(px, py, invuln>0);
   if(reflectTime>0) ring(17, 0.5 + 0.4*Math.sin(animTick*0.4));
   if(ab.charge && charge>0){
     const full = charge>=CHARGE_MAX, r = 1 + (charge/CHARGE_MAX)*3.5;
-    at(px, py-6, ()=>poly([[0,-r],[r,0],[0,r],[-r,0]], full ? '#ffffff' : '#f2a184'));
+    at(px, py-6, ()=>poly([[0,-r],[r,0],[0,r],[-r,0]], full ? '#ffffff' : '#f5a17e'));
   }
   if(ab.servo && momentum>0.25){
-    ctx.globalAlpha = momentum*0.6; ctx.fillStyle = '#dbe7f1';
+    ctx.globalAlpha = momentum*0.6; ctx.fillStyle = '#d6dfec';
     ctx.fillRect(px-8, py+player.h+1, 1.5, 5); ctx.fillRect(px+6.5, py+player.h+1, 1.5, 5);
     ctx.globalAlpha = 1;
   }
 }
 function drawFlyoff(){
-  uav.trail.forEach((p,i)=>{ ctx.globalAlpha = (i/uav.trail.length)*0.5; ctx.fillStyle = '#f6b497'; ctx.fillRect(p.x-0.8, p.y+12, 1.6, 4); });
+  uav.trail.forEach((p,i)=>{ ctx.globalAlpha = (i/uav.trail.length)*0.5; ctx.fillStyle = '#ffc09b'; ctx.fillRect(p.x-0.8, p.y+12, 1.6, 4); });
   ctx.globalAlpha = 1;
   drawCraft(uav.x, uav.y, false);
 }
 
 function draw(){
   drawBackdrop();
-  ctx.fillStyle = 'rgba(242,161,132,.35)'; ctx.fillRect(0, player.y+player.h+4, W, 0.8);
+  ctx.fillStyle = 'rgba(245,161,126,.28)'; ctx.fillRect(0, player.y+player.h+4, W, 0.8);
   for(const v of invaders) if(v.alive) drawInvader(v);
   if(boss) drawBoss();
   drawPowerups();
   for(const s of shots){ ctx.fillStyle = s.charged ? '#ffffff' : C.shot; ctx.fillRect(s.x - s.w/2, s.y, s.w, s.h); }
-  for(const b of ebolts){ ctx.fillStyle = 'rgba(6,12,20,.5)'; ctx.fillRect(b.x-2, b.y-1, b.w+2, b.h+2); ctx.fillStyle = C.ebolt; ctx.fillRect(b.x-1, b.y, b.w, b.h); }
+  for(const b of ebolts){ ctx.fillStyle = 'rgba(3,6,13,.5)'; ctx.fillRect(b.x-2, b.y-1, b.w+2, b.h+2); ctx.fillStyle = C.ebolt; ctx.fillRect(b.x-1, b.y, b.w, b.h); }
   for(const p of particles){
     ctx.globalAlpha = Math.max(0, p.life/28); ctx.fillStyle = p.color;
     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.vx+p.vy); ctx.fillRect(-1.2,-0.6,2.4,1.2); ctx.restore();
@@ -832,7 +831,7 @@ function draw(){
   if(flying){ if(uav) drawFlyoff(); }
   else if(state!=='menu'){ drawShield(); drawPlayer(); }
   drawFxHud();
-  if(fade>0){ ctx.fillStyle = 'rgba(6,12,20,'+fade+')'; ctx.fillRect(0,0,W,H); }
+  if(fade>0){ ctx.fillStyle = 'rgba(3,6,13,'+fade+')'; ctx.fillRect(0,0,W,H); }
 }
 
 // ---- özel yetenek göstergesi (yalnız okur, oynanışı etkilemez) ----
