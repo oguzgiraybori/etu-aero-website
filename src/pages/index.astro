@@ -128,7 +128,7 @@ const leads = team.filter((m) => m.lead).slice(0, 4);
       <ul class="crew__list">
         {leads.map((m, i) => (
           <li data-reveal style={`--d:${i}`}>
-            <Portrait id={m.id} name={m.name} width={i === 0 ? 620 : 420} />
+            <Portrait id={m.id} name={m.name} width={420} />
             <strong>{m.name}</strong>
             <span>{m.role}</span>
           </li>
