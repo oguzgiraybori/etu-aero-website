@@ -1,0 +1,19 @@
+/* İnce film dokusu, bütün sayfanın üstünde ama etkileşime kapalı */
+body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--doku-grain); opacity: .055; mix-blend-mode: overlay; }
+
+/* İllüstrasyon: kenarları zemine boyayla karışır. fade sınıfları hangi kenarın eriyeceğini söyler. */
+.art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.art[data-parallax] img { height: 112%; margin-top: -6%; will-change: transform; }
+.fade-b { -webkit-mask-image: linear-gradient(#000 52%, transparent 98%); mask-image: linear-gradient(#000 52%, transparent 98%); }
+.fade-t { -webkit-mask-image: linear-gradient(transparent 2%, #000 40%); mask-image: linear-gradient(transparent 2%, #000 40%); }
+.fade-tb { -webkit-mask-image: linear-gradient(transparent, #000 26% 66%, transparent); mask-image: linear-gradient(transparent, #000 26% 66%, transparent); }
+
+/* Fırçayla biten kenar */
+.brush-edge { position: absolute; inset-inline: 0; bottom: -1px; height: clamp(70px, 10vw, 170px); background: var(--edge, var(--ground)); -webkit-mask: var(--doku-kenar) center bottom / max(1500px, 100%) 100%; mask: var(--doku-kenar) center bottom / max(1500px, 100%) 100%; pointer-events: none; }
+.brush-edge--top { top: -1px; bottom: auto; transform: scaleY(-1); }
+
+.fog { position: absolute; inset: auto -20% 0; height: 60%; background: var(--slate-300); opacity: .08; -webkit-mask: var(--doku-sis) center / 100% 100% no-repeat; mask: var(--doku-sis) center / 100% 100% no-repeat; animation: fog 46s var(--ease-atmosphere) infinite alternate; pointer-events: none; }
+@keyframes fog { from { transform: translateX(-7%) scaleY(1); } to { transform: translateX(7%) scaleY(1.15); } }
+
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
