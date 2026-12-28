@@ -14,7 +14,7 @@ export function mountStars(cv, twilight) {
     if (near && r() > 0.12) continue;
     const k = r();
     s.b = (k < 0.7 ? 0.6 + 0.5 * r() : k < 0.95 ? 1.1 + 0.5 * r() : 1.6 + 0.6 * r()) / 2;
-    s.o = 0.38 + 0.5 * r(); s.p = r() < 0.22 ? 6.28 * r() : 0; s.s = 6 + 8 * r(); s.w = r() < 0.18;
+    s.o = 0.62 + 0.38 * r(); s.p = r() < 0.22 ? 6.28 * r() : 0; s.s = 6 + 8 * r(); s.w = r() < 0.18;
     S.push(s);
   }
   let W = 0, H = 0, t = twilight.time, drawn = -9;
@@ -31,7 +31,7 @@ export function mountStars(cv, twilight) {
       if (s.hero) { x = W / 2 + (portrait ? 0.62 - 0.5 : 0.78 - 0.5) * w; y = (portrait ? 0.57 : 0.53) * H - 0.52 * h + (portrait ? 0.05 : 0.184) * h; y += t * H * 0.06; }
       const tw = s.p && !still ? 1 + 0.1 * Math.sin((time * 6.283) / s.s + s.p) : 1;
       c.globalAlpha = a * s.o * tw; c.fillStyle = s.w ? '#ffe2cc' : '#dce6f4';
-      c.beginPath(); c.arc(x, y, s.b, 0, 7); c.fill();
+      c.beginPath(); c.arc(x, y, Math.max(s.b, dpr < 1.5 ? 0.62 : 0.4), 0, 7); c.fill();
       if (s.b > 0.75) { c.globalAlpha *= 0.12; c.beginPath(); c.arc(x, y, s.b * 3.2, 0, 7); c.fill(); }
     });
     c.globalAlpha = 1;
