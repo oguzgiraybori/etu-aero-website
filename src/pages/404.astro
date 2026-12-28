@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import Btn from '../components/Btn.astro';
+import ufuk from '../assets/art/ufuk.webp';
+---
+<Base title="Sayfa bulunamadı · Alacakaranlık" description="Aradığınız sayfa bulunamadı.">
+  <section class="page-hero" style="min-height:100svh">
+    <Art src={ufuk} eager class="fade-b" />
+    <div class="wrap page-hero__text">
+      <h1 class="t-hero worn">Bu sayfa yok.</h1>
+      <p class="t-lead">Bağlantı eski ya da yanlış yazılmış olabilir.</p>
+      <div class="btn-row"><Btn href="/">Ana sayfaya dön</Btn></div>
+    </div>
+  </section>
+</Base>
