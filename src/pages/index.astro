@@ -127,6 +127,6 @@ const leads = team.filter((m) => m.lead).slice(0, 4);
     import { mountHero } from '../scripts/hero.js';
     import { idle } from '../scripts/motion.js';
     // sayfa yüklenip tarayıcı boşa çıkınca kurulur; o ana kadar aynı katmanın durağan hâli görünür
-    idle(() => mountHero(document.getElementById('hero')!).then((h) => { (window as any).sahne = h; }, () => {}));
+    idle(() => mountHero(document.getElementById('hero')!).catch(() => {}));
   </script>
 </Base>
