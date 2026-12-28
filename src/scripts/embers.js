@@ -24,7 +24,7 @@ export function createEmbers(canvas, count) {
   function spawn(p, first) {
     p.z = Math.random() ** 1.7;                       // 0 uzak, 1 yakın
     p.size = mix(0.95, 3.5, p.z);
-    p.life = rnd(5.5, 10.5); p.age = first ? Math.random() * p.life : 0;
+    p.life = rnd(6.5, 12); p.age = first ? Math.random() * p.life : 0;
     const side = Math.random() < 0.42;
     p.x = first ? rnd(-0.05, 1) * W : side ? -14 : rnd(-0.1, 0.8) * W;
     p.y = first ? rnd(0.25, 1) * H : side ? rnd(0.5, 1) * H : H + 10;
@@ -47,7 +47,7 @@ export function createEmbers(canvas, count) {
       for (const p of list) {
         p.age += dt;
         if (p.age > p.life || p.x > W + 24 || p.y < -24) spawn(p, false);
-        const speed = mix(0.55, 1.35, p.z);
+        const speed = mix(0.44, 1.08, p.z);
         // hava akımı: rüzgâr sağa iter, girdaplar korları savurur
         const swirl = Math.sin(p.y * 0.011 + t * 0.9 * p.s2 + p.s1), curl = Math.cos(p.x * 0.009 - t * 1.1 * p.s2 + p.s1);
         const ax = (34 + 118 * gust + 44 * swirl) * speed, ay = (-p.lift - 16 * gust + 38 * curl) * speed;
