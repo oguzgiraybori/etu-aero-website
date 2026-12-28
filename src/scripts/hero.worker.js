@@ -1,5 +1,7 @@
 // Örtülü aracın çizimi: gövde, kanatlar ve ışıklı kenar yerinden kıpırdamaz; yalnız kanat uçlarından sarkan
 // serbest kumaş hafif havada ağırca oynar. Ayrı iş parçacığında çalışır, çünkü WebGL'in açılışı sayfayı dondurabiliyor.
+import { createEmbers } from './embers.js';
+
 const VERT = `#version 300 es
 in vec2 p; out vec2 v; void main(){ v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
 const FRAG = `#version 300 es
@@ -27,7 +29,7 @@ void main(){
 }`;
 
 
-let gl, cv, uT, uAmp, uGust, box = [1, 1], dpr = 1, q = 1, on = false, dead = false, raf = 0, t0 = 0;
+let gl, cv, embers, uT, uAmp, uGust, view = [1, 1], last = 0, box = [1, 1], dpr = 1, q = 1, on = false, dead = false, raf = 0, t0 = 0;
 let prev = 0, sum = 0, n = 0;
 
 function setup(img, crop) {
@@ -57,15 +59,17 @@ function resize() {
   cv.width = Math.max(1, Math.min(2400, Math.round(box[0] * dpr * q)));
   cv.height = Math.max(1, Math.round(cv.width * box[1] / box[0]));
   gl.viewport(0, 0, cv.width, cv.height);
+  embers?.resize(view[0], view[1], dpr * q);
 }
-// örtüyü hareketlendiren, düzensiz aralıklarla gelen esinti (0–1)
+// örtüyü ve korları birlikte hareketlendiren, düzensiz aralıklarla gelen esinti (0–1)
 const gustAt = (t) => { const s = 0.5 + 0.5 * Math.sin(t * 0.47 + Math.sin(t * 0.19) * 1.9); return s * s * (3 - 2 * s); };
 function frame(t) {
   t0 ||= t;
-  const gust = gustAt(t);
+  const gust = gustAt(t), dt = Math.min(0.05, Math.max(0, t - last)); last = t;
   gl.uniform1f(uGust, gust); gl.uniform1f(uT, t); gl.uniform1f(uAmp, Math.min(1, (t - t0) / 3.5));
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
+  embers?.frame(t, dt, gust);
 }
 const stop = () => { dead = true; cancelAnimationFrame(raf); postMessage('dur'); };
 // kare süresi uzarsa çözünürlük düşer, yetmezse durağan görsele dönülür
@@ -87,10 +91,11 @@ function loop(now) {
 }
 onmessage = ({ data: d }) => {
   if (dead) return;
-  if (d.size) { box = d.size; dpr = d.dpr; }
+  if (d.size) { box = d.size; view = d.view; dpr = d.dpr; }
   if (d.canvas) {
     cv = d.canvas;
     if (!setup(d.img, d.crop)) return stop();
+    embers = createEmbers(d.embers, d.count);
     cv.addEventListener('webglcontextlost', stop);
     resize(); frame(performance.now() / 1000);
     requestAnimationFrame(() => postMessage('hazir'));

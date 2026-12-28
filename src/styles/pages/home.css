@@ -4,6 +4,8 @@
 .hero__craft { position: absolute; z-index: -1; left: 50%; top: calc(var(--nose) - var(--H) * .04); width: var(--W); height: calc(var(--H) * .77); transform-origin: 50% 5%; translate: calc(-50% + var(--mx, 0) * -2px) calc(var(--my, 0) * -1px); }
 .hero__craft img, .hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .hero__craft.is-gl img { visibility: hidden; }
+/* korlar aracın önünde, yazıların arkasında uçar */
+.hero__kor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__band { position: absolute; z-index: 0; pointer-events: none; left: 50%; top: calc(var(--nose) - var(--H) * .52); width: var(--W); height: var(--H); translate: -50% 0; }
 /* kumaşın gölgesi bir sonraki bölümün zeminine karışır */
 .hero::after { content: ''; position: absolute; z-index: -1; inset: 62% 0 0; background: linear-gradient(transparent, rgb(7 14 27 / .5) 48%, rgb(7 14 27 / .93) 86%, var(--night-900)); }
