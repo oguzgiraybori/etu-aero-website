@@ -20,7 +20,7 @@ npm run preview  # derlenmiş siteyi açar
 | `/` | `src/pages/index.astro` | Zifir açılışı, destek, misyon, yol haritası, ekip |
 | `/hakkimizda` | `src/pages/hakkimizda.astro` | Takım, departmanlar, haberler (`#haberler`), galeri (`#galeri`) |
 | `/zifir` | `src/pages/zifir.astro` | Teknik veriler, kabiliyetler, yarışma ve geri sayım (`#yarisma`), yol haritası |
-| `/takim` | `src/pages/takim.astro` | Üyeler, departman filtresi, üye ayrıntıları |
+| `/takim` | `src/pages/takim.astro` | Yazılım, elektrik ve mekanik ekipleri, üye ayrıntıları |
 | `/sponsorluk` | `src/pages/sponsorluk.astro` | Paketler (`#paketler`), malzeme listesi (`#malzemeler`), iletişim (`#iletisim`) |
 | `/oyun` | `src/pages/oyun.astro` | Test Uçuşu mini oyunu |
 
