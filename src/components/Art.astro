@@ -1,0 +1,8 @@
+---
+// Boyanmış illüstrasyon. Süs amaçlıysa alt boş kalır.
+import { Picture } from 'astro:assets';
+const { src, alt = '', sizes = '100vw', widths = [640, 1024, 1536, 2200], class: c = '', parallax, eager = false, pos = '50% 50%', quality = 62 } = Astro.props;
+---
+<div class:list={['art', c]} data-parallax={parallax} aria-hidden={alt ? undefined : 'true'}>
+  <Picture src={src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={widths} sizes={sizes} quality={quality} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={`object-position:${pos}`} />
+</div>

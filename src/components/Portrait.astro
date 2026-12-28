@@ -1,0 +1,22 @@
+---
+// 4:5 portre. Kırpma src/data/team.js içindeki crops değerinden gelir; yüzlere yalnızca hafif renk dengesi uygulanır.
+import { Image } from 'astro:assets';
+import { crops } from '../data/team.js';
+const { id, name, width = 480, sizes = '(max-width:700px) 50vw, 25vw', class: c = '', eager = false } = Astro.props;
+const files = import.meta.glob('../assets/team/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+const src = Object.entries(files).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === id)?.[1];
+let style = '';
+if (src) {
+  const r = src.height / src.width;
+  let [fx, fy, w] = (crops as any)[id] ?? [0.5, 0.42, 1];
+  w = Math.min(w, r / 1.25);
+  const h = (w * 1.25) / r; // kadrajın fotoğraf yüksekliğine oranı
+  const x = Math.max(0, Math.min(1 - w, fx - w / 2));
+  const y = Math.max(0, Math.min(1 - h, fy - h * 0.42));
+  style = `width:${100 / w}%;left:${(-x / w) * 100}%;top:${(-y / h) * 100}%`;
+}
+const px = src ? Math.min(src.width, Math.round(width * 1.6)) : 0;
+---
+<span class:list={['portre', c]}>
+  {src && <Image src={src} alt={name} width={px} quality={72} style={style} loading={eager ? 'eager' : 'lazy'} />}
+</span>

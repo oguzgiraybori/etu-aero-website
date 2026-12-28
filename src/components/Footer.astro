@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { site, social, nav } from '../data/site.js';
+import symbol from '../assets/brand/symbol.png';
+import wordmark from '../assets/brand/wordmark.png';
+import gece from '../assets/art/gece.webp';
+import Icon from './Icon.astro';
+import Art from './Art.astro';
+---
+<footer class="footer">
+  <Art src={gece} class="fade-t" widths={[640, 1280, 1920]} pos="50% 100%" />
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      <Image src={symbol} alt="Alacakaranlık logosu" width={180} />
+      <p>{site.about}</p>
+    </div>
+    <nav aria-label="Sayfalar">
+      <h2>Sayfalar</h2>
+      <ul>{[...nav, { label: 'Test Uçuşu', href: '/oyun' }].map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>İletişim</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>{site.captain}, Takım Kaptanı</li>
+        <li>{site.place}</li>
+      </ul>
+      <ul class="footer__social">
+        {social.map((s) => <li><a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} (yeni sekmede açılır)`}><Icon name={s.id} /></a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__mark" aria-hidden="true"><Image src={wordmark} alt="" width={616} /></div>
+  <div class="wrap footer__base">
+    <span>© <span data-year>{new Date().getFullYear()}</span> Alacakaranlık. Tüm hakları saklıdır.</span>
+    <span>Zifir, göklerin yeni gölgesi.</span>
+  </div>
+</footer>

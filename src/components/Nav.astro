@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { nav } from '../data/site.js';
+import symbol from '../assets/brand/symbol.png';
+import wordmark from '../assets/brand/wordmark.png';
+import gece from '../assets/art/gece.webp';
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const cur = (h: string) => (h === here || (here === '/index' && h === '/') ? 'page' : undefined);
+---
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="/" aria-label="Alacakaranlık, ana sayfa">
+      <Image src={symbol} alt="" width={116} loading="eager" />
+      <Image src={wordmark} alt="" width={344} loading="eager" />
+    </a>
+    <nav class="nav__links" aria-label="Ana menü">
+      {nav.map((l) => <a class="firca" href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+    </nav>
+    <Btn href="/sponsorluk#iletisim" small arrow={false}>Sponsor Ol</Btn>
+    <button class="nav__toggle" id="menu-ac" aria-label="Menüyü aç" aria-haspopup="dialog"><Icon name="menu" /></button>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Menü">
+  <Image class="menu__bg" src={gece} alt="" width={900} loading="lazy" />
+  <div class="menu__in">
+    <div class="menu__top">
+      <a class="brand" href="/" aria-label="Alacakaranlık, ana sayfa"><Image src={symbol} alt="" width={116} /><Image src={wordmark} alt="" width={344} /></a>
+      <button class="nav__toggle" id="menu-kapat" aria-label="Menüyü kapat"><Icon name="kapat" /></button>
+    </div>
+    <nav aria-label="Mobil menü">
+      {[...nav, { label: 'Test Uçuşu', href: '/oyun' }].map((l, i) => <a href={l.href} aria-current={cur(l.href)} style={`--i:${i}`}>{l.label}</a>)}
+    </nav>
+    <div class="menu__foot"><Btn href="/sponsorluk#iletisim">Sponsor Ol</Btn></div>
+  </div>
+</dialog>
