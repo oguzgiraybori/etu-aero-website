@@ -1,0 +1,5 @@
+---
+// Uzak ışık. x, y yüzde; r yarıçap (px); s atmosferdeki dalgalanma süresi.
+const { x, y, r = 11, s = 13 } = Astro.props;
+---
+<i class="isik" style={`--x:${x}%;--y:${y}%;--r:${r}px;--s:${s}s`} aria-hidden="true"></i>

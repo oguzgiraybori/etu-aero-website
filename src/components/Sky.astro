@@ -1,0 +1,19 @@
+---
+// Sitenin ortak gökyüzü. start: sayfanın açıldığı saat (0 gün batımı, 1 zifir). Aşama görselleri ana illüstrasyondan türetildi.
+const { start = 0 } = Astro.props;
+const all = import.meta.glob('../assets/nocturne/gok/*.webp', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+const src = (n: string) => all[`../assets/nocturne/gok/${n}.webp`].src;
+const FAZ = [0.03, 0.24, 0.45, 0.66, 0.86, 1];
+const first = FAZ.reduce((b, v, i) => (Math.abs(v - start) < Math.abs(FAZ[b] - start) ? i : b), 0);
+---
+<div class="sky" id="sky" data-start={start} aria-hidden="true">
+  <div class="sky__cam">
+    {FAZ.map((_, i) => i === first
+      ? <picture><source media="(max-aspect-ratio: 1/1)" srcset={src(`gok-${i + 1}-dar`)} /><img class="is-ilk" data-faz={i} src={src(`gok-${i + 1}`)} alt="" fetchpriority="high" /></picture>
+      : <img data-faz={i} data-src={src(`gok-${i + 1}`)} data-dar={src(`gok-${i + 1}-dar`)} alt="" />)}
+  </div>
+  <canvas class="sky__stars"></canvas>
+  <div class="sky__band"><div class="sky__cloud"><i></i></div><div class="sky__cloud"><i></i></div></div>
+  <div class="sky__fog"><i></i></div>
+  <div class="sky__dark"></div>
+</div>
