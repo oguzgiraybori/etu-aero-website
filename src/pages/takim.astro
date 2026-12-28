@@ -3,43 +3,46 @@ import Base from '../layouts/Base.astro';
 import Art from '../components/Art.astro';
 import Icon from '../components/Icon.astro';
 import Portrait from '../components/Portrait.astro';
-import { team, departments, deptLabel } from '../data/team.js';
+import { team, deptLabel } from '../data/team.js';
 import ekip from '../assets/art/ekip.webp';
 import '../styles/pages/team.css';
-const depts = (m: any) => [m.dept, ...m.also.map((a: any) => a.dept)];
-const roles = (m: any) => ({ all: m.role, [m.dept]: m.role, ...Object.fromEntries(m.also.map((a: any) => [a.dept, a.role])) });
-const tabs = [{ id: 'all', label: 'Tümü' }, ...departments].map((t) => ({ ...t, n: t.id === 'all' ? team.length : team.filter((m) => depts(m).includes(t.id)).length }));
+// Kaptan yönetimde kayıtlı; listede ikinci görevinin olduğu bölümde görünür.
+const groups = [
+  { id: 'yazilim', label: 'Yazılım' },
+  { id: 'elektrik', label: 'Elektrik' },
+  { id: 'makine', label: 'Mekanik' },
+].map((g) => ({ ...g, people: team.filter((m) => (m.dept === 'yonetim' ? m.also[0]?.dept : m.dept) === g.id) }));
 ---
 <Base title="Takım · Alacakaranlık" description="Zifir'i tasarlayan, kodlayan ve uçuracak ekip. Yönetim, yazılım, elektronik ve mekanik departmanlarından oluşan Alacakaranlık kadrosu.">
   <section class="page-hero team-hero" aria-labelledby="t-baslik">
     <Art src={ekip} eager parallax="0.05" class="fade-b" pos="50% 55%" />
     <div class="wrap page-hero__text">
       <h1 class="t-hero worn" id="t-baslik" data-reveal="mask">Takım</h1>
-      <p class="t-lead" data-reveal style="--d:2">Zifir’i tasarlayan, kodlayan ve uçuracak ekip. Dört departman, tek bir takım. Bir kişiye dokunarak tüm bilgilerine ulaşabilirsiniz.</p>
+      <p class="t-lead" data-reveal style="--d:2">Zifir’i tasarlayan, kodlayan ve uçuracak ekip. Bir kişiye dokunarak tüm bilgilerine ulaşabilirsiniz.</p>
     </div>
   </section>
 
   <section class="roster" aria-label="Takım üyeleri">
     <div class="wrap">
-      <div class="tabs" role="group" aria-label="Departman filtresi">
-        {tabs.map((t, i) => <button class="firca" data-tab={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label} <span class="num">{t.n}</span></button>)}
-      </div>
-      <p class="sr" aria-live="polite" id="tab-durum"></p>
-      <ul class="cards" id="cards">
-        {team.map((m, i) => (
-          <li data-depts={depts(m).join(' ')} data-roles={JSON.stringify(roles(m))} data-reveal style={`--d:${i % 5}`}>
-            <button class="card" data-open={`uye-${m.id}`} aria-haspopup="dialog">
-              <Portrait id={m.id} name="" width={420} eager={i < 5} />
-              <span class="card__body">
-                <strong>{m.name}</strong>
-                <span class="card__role">{m.role}</span>
-                <span class="card__dept">{deptLabel(m.dept)}</span>
-              </span>
-              <Icon name="ok" class="ok" />
-            </button>
-          </li>
-        ))}
-      </ul>
+      {groups.map((g, k) => (
+        <section class="group" aria-labelledby={`b-${g.id}`}>
+          <h2 class="t-section worn" id={`b-${g.id}`} data-reveal="mask">{g.label}</h2>
+          <ul class="cards">
+            {g.people.map((m, i) => (
+              <li data-reveal style={`--d:${i % 4}`}>
+                <button class="card" data-open={`uye-${m.id}`} aria-haspopup="dialog">
+                  <Portrait id={m.id} name="" width={420} eager={k === 0 && i < 4} />
+                  <span class="card__body">
+                    <strong>{m.name}</strong>
+                    <span class="card__role">{m.role}</span>
+                  </span>
+                  <Icon name="ok" class="ok" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </section>
 
@@ -66,21 +69,4 @@ const tabs = [{ id: 'all', label: 'Tümü' }, ...departments].map((t) => ({ ...t
       </div>
     </dialog>
   ))}
-
-  <script>
-    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
-    const cards = [...document.querySelectorAll<HTMLElement>('#cards > li')];
-    const live = document.getElementById('tab-durum')!;
-    const pick = (id: string) => {
-      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.tab === id)));
-      let n = 0;
-      for (const c of cards) {
-        const on = id === 'all' || c.dataset.depts!.split(' ').includes(id);
-        c.hidden = !on;
-        if (on) { n++; c.classList.add('is-in'); c.querySelector('.card__role')!.textContent = JSON.parse(c.dataset.roles!)[id] ?? ''; }
-      }
-      live.textContent = `${n} kişi gösteriliyor`;
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.tab!)));
-  </script>
 </Base>
