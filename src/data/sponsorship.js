@@ -59,5 +59,4 @@ export const contacts = [
   { name: 'Ahmet Arhan Gürsoy', role: 'Elektronik Takım Kaptanı', email: 'arhangursoy61@gmail.com' },
   { name: 'Kemal Hud Yetgin', role: 'Mekanik Takım Kaptanı', email: 'hudyetgin@gmail.com' },
   { name: 'Yusuf Yankı Ütgün', role: 'Yazılım Ekip Lideri', email: 'utguny@gmail.com' },
-  { name: 'Yiğit Eren Yılmaz', role: 'Sosyal Medya Yöneticisi', email: 'yigiterenyilmaz05@gmail.com' },
 ];
