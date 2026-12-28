@@ -205,7 +205,12 @@ export const team = [
     name: "Yiğit Eren Yılmaz",
     role: "Otonom Görev Algoritmaları",
     dept: "yazilim",
-    also: [],
+    also: [
+      {
+        dept: "yonetim",
+        role: "Sosyal Medya Yöneticisi"
+      }
+    ],
     lead: false,
     email: "",
     skills: [
