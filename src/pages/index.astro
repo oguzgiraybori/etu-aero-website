@@ -1,0 +1,40 @@
+---
+import '@fontsource/grenze/600.css';
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Alacakaranlık</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main class="acilis">
+      <div class="sahne" id="sahne"></div>
+      <h1>Şafakta örtü kalkacak</h1>
+    </main>
+    <script>
+      import { mountSiluet } from '../scene/siluet.js';
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (window as any).siluet = mountSiluet(document.querySelector('#sahne')!, { still });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #000; }
+  .acilis { position: relative; height: 100svh; overflow: hidden; }
+  .sahne, .sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .isik { animation: safak 5s cubic-bezier(.3, 0, .3, 1) both; }
+  @keyframes safak { from { opacity: .25; } }
+  h1 {
+    position: absolute; inset-inline: 0; bottom: 8svh; padding-inline: 5vw;
+    font: 600 min(9.4vw, 19svh)/.95 'Grenze', serif; letter-spacing: -.012em;
+    text-align: center; text-wrap: balance; color: #e9d9cf;
+  }
+  @media (max-width: 700px) { h1 { font-size: 17.5vw; bottom: 11svh; } }
+  @media (prefers-reduced-motion: reduce) { .isik { animation: none; } }
+</style>
