@@ -21,6 +21,8 @@
 /* ---------- alt sayfa girişleri ---------- */
 .page-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(92svh, 940px); padding: calc(var(--nav-h) + 60px) 0 clamp(72px, 9vw, 140px); }
 .page-hero .art { z-index: -1; }
+/* menü, sahnedeki ışıklı yerlerin üstünde de okunur kalır */
+.page-hero .art::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--nav-h) * 2.2); background: linear-gradient(rgb(5 8 16 / .86), rgb(5 8 16 / .7) 45%, transparent); }
 .page-hero__text > * + * { margin-top: 24px; }
 .page-hero .t-lead { color: var(--text-primary); }
 .page-hero .btn-row { margin-top: 36px; }
