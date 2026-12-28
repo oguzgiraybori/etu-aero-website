@@ -35,6 +35,7 @@ const groups = [
                   <span class="card__body">
                     <strong>{m.name}</strong>
                     <span class="card__role">{m.role}</span>
+                    {m.also.filter((a: any) => a.dept === 'yonetim' && a.role !== m.role).map((a: any) => <span class="card__role">{a.role}</span>)}
                   </span>
                   <Icon name="ok" class="ok" />
                 </button>
