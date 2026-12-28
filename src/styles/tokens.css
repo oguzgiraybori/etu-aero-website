@@ -1,59 +1,72 @@
 :root {
   /* gece */
-  --night-950: #060c14;
-  --ground: #0a1728;
-  --night-900: #091322;
-  --night-850: #0b182a;
-  --night-800: #0f2038;
-  --night-750: #142843;
-  /* soğuk mavi */
-  --slate-700: #1b2f4a;
-  --slate-600: #263e5a;
-  --slate-500: #354f6c;
-  --slate-400: #526d8b;
-  --slate-300: #8198b0;
-  /* alacakaranlık */
-  --twilight-900: #252437;
-  --twilight-800: #353247;
-  --twilight-700: #514354;
-  --twilight-600: #745462;
-  --twilight-500: #9b6269;
-  /* ışık */
-  --ember-700: #a95547;
-  --ember-600: #c9755c;
-  --ember-500: #e58d70;
-  --ember-400: #f2a184;
-  --ember-300: #f6b497;
-  --ember-200: #f9c7aa;
+  --night-1000: #03060d;
+  --night-950: #050810;
+  --night-900: #070e1b;
+  --night-850: #091225;
+  --night-800: #0b172d;
+  /* derin mavi */
+  --bluehour-900: #0b1934;
+  --bluehour-800: #102143;
+  --bluehour-700: #172b52;
+  --bluehour-600: #203764;
+  --bluehour-500: #314a78;
+  --bluehour-400: #526b96;
+  /* alacakaranlık moru */
+  --dusk-900: #1d203a;
+  --dusk-800: #2a2946;
+  --dusk-700: #393451;
+  --dusk-600: #51405c;
+  --dusk-500: #704c64;
+  /* ufuk */
+  --horizon-800: #663d4d;
+  --horizon-700: #894f56;
+  --horizon-600: #ad605b;
+  --horizon-500: #d97861;
+  --horizon-400: #ed906f;
+  --horizon-300: #f5a17e;
+  --horizon-200: #ffc09b;
+  /* soğuk ışık */
+  --starlight-100: #f0f1f2;
+  --starlight-200: #d6dfec;
+  --starlight-300: #acbed8;
+  --starlight-400: #8099bc;
   /* metin */
-  --text-primary: #f1eee8;
-  --text-secondary: #c1cbd5;
-  --text-muted: #94a6b9;
+  --text-primary: #f1f0ec;
+  --text-secondary: #c2ccdc;
+  --text-muted: #93a4be;
+  /* anlam */
+  --surface-base: var(--night-950);
+  --surface-raised: var(--night-850);
+  --surface-overlay: var(--night-900);
+  --accent-primary: var(--horizon-300);
+  --accent-hover: var(--horizon-200);
+  --focus-ring: var(--horizon-300);
+  --line: rgb(128 153 188 / .22);
+  --line-soft: rgb(128 153 188 / .13);
 
-  --line: rgb(129 152 176 / .2);
-  --line-soft: rgb(129 152 176 / .12);
-
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-display: 'Sora Variable', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-label: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-meta: 'IBM Plex Mono', ui-monospace, monospace;
 
   --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-soft: cubic-bezier(.25, .1, .25, 1);
   --ease-atmosphere: cubic-bezier(.37, 0, .63, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
 
-  --gutter: clamp(20px, 6.4vw, 140px);
+  --gutter: clamp(20px, 7vw, 128px);
   --gap: clamp(20px, 2vw, 32px);
-  --section: clamp(84px, 11vw, 176px);
+  --section: clamp(120px, 11.5vw, 180px);
   --content: 1440px;
   --nav-h: 88px;
-  --radius: 5px;
+  --radius: 6px;
+  --radius-card: 10px;
+
+  /* Ana görselin kadrajı (1672×941). Gökyüzü ve örtülü araç aynı ölçüyle hizalanır; burun --nose yüksekliğinde durur. */
+  --W: max(100vw, 150svh);
+  --H: calc(var(--W) * .5628);
+  --nose: 53svh;
 }
-@media (max-width: 1100px) { :root { --nav-h: 68px; --section: clamp(80px, 13vw, 128px); } }
-:root {
-  --doku-kenar: url('../assets/doku/kenar.webp');
-  --doku-cizgi: url('../assets/doku/cizgi.webp');
-  --doku-boya: url('../assets/doku/boya.webp');
-  --doku-asinma: url('../assets/doku/asinma.webp');
-  --doku-grain: url('../assets/doku/grain.webp');
-  --doku-sis: url('../assets/doku/sis.webp');
-}
+@media (max-width: 1100px) { :root { --nav-h: 72px; } }
+@media (max-width: 900px) { :root { --section: clamp(72px, 13vw, 104px); } }
+@media (max-aspect-ratio: 1/1) { :root { --W: min(150svh, 230vw); --nose: 57svh; } }

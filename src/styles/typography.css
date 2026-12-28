@@ -1,21 +1,14 @@
 html { -webkit-text-size-adjust: 100%; }
-body {
-  font: 400 clamp(16px, .35vw + 14.6px, 18px)/1.66 var(--font-body);
-  color: var(--text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, h3, .display { font-family: var(--font-display); font-weight: 800; color: var(--text-primary); text-wrap: balance; }
+body { font: 400 clamp(16px, .3vw + 14.8px, 18px)/1.7 var(--font-body); color: var(--text-secondary); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 650; color: var(--text-primary); text-wrap: balance; }
+p { max-width: 64ch; text-wrap: pretty; }
 
-.t-hero { font-size: clamp(52px, 11vw, 190px); line-height: .92; letter-spacing: -.008em; text-transform: uppercase; }
-.t-section { font-size: clamp(42px, 6.1vw, 96px); line-height: .96; letter-spacing: -.008em; text-transform: uppercase; }
-.t-sub { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.12; font-weight: 700; letter-spacing: 0; }
-.t-lead { font-size: clamp(18px, 1.35vw, 22px); line-height: 1.6; color: var(--text-secondary); max-width: 60ch; text-wrap: pretty; }
-.t-label { font: 500 12.5px/1.4 var(--font-label); letter-spacing: .1em; color: var(--text-muted); }
-p { max-width: 66ch; text-wrap: pretty; }
+/* Büyük harfli başlıklar. lang="tr" sayesinde i → İ, ı → I doğru dönüşür. */
+.t-hero, .t-section { text-transform: uppercase; }
+.t-hero { font-size: clamp(38px, 7vw, 116px); line-height: 1.02; letter-spacing: .012em; }
+.t-section { font-size: clamp(30px, 9.2vw, 44px); line-height: 1.09; letter-spacing: .012em; }
+.t-sub { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.3; font-weight: 600; letter-spacing: 0; }
+.t-lead { font-size: clamp(17px, 1.25vw, 20px); line-height: 1.68; max-width: 58ch; }
+.t-label { font: 500 12.5px/1.5 var(--font-meta); letter-spacing: .14em; color: var(--starlight-300); }
 .num { font-variant-numeric: tabular-nums; }
-
-/* Büyük başlıkların içindeki belli belirsiz boya aşınması. Dolgu, İ ve Ğ'nin üstü maskede kesilmesin diye. */
-.worn > .mask-in, .worn > .doku {
-  display: block; padding-block: .22em .14em; margin-block: -.22em -.14em;
-  -webkit-mask: var(--doku-asinma) center / 1100px auto; mask: var(--doku-asinma) center / 1100px auto;
-}
+@media (min-width: 701px) { .t-section { font-size: clamp(40px, 4.7vw, 76px); } }
