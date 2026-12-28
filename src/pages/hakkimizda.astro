@@ -7,21 +7,21 @@ import TextLink from '../components/TextLink.astro';
 import Icon from '../components/Icon.astro';
 import { team, departments } from '../data/team.js';
 import { news, gallery } from '../data/news.js';
-import atolye from '../assets/art/atolye.webp';
-import yazilim from '../assets/art/yazilim.webp';
-import elektronik from '../assets/art/elektronik.webp';
-import mekanik from '../assets/art/mekanik.webp';
-import ekip from '../assets/art/ekip.webp';
-import kapi from '../assets/art/kapi.webp';
-import pano from '../assets/art/pano.webp';
-import pist from '../assets/art/pist.webp';
+import atolye from '../assets/nocturne/sahne/atolye.webp';
+import yonetim from '../assets/nocturne/sahne/yonetim.webp';
+import yazilim from '../assets/nocturne/sahne/yazilim.webp';
+import devre from '../assets/nocturne/sahne/devre.webp';
+import mekanik from '../assets/nocturne/sahne/mekanik.webp';
+import kapi from '../assets/nocturne/sahne/kapi.webp';
+import pano from '../assets/nocturne/sahne/pano.webp';
+import pist from '../assets/nocturne/sahne/ufuk.webp';
 import '../styles/pages/about.css';
 
 const arts: Record<string, ImageMetadata> = { kapi, pano, pist };
 const units = [
-  { id: 'yonetim', art: ekip, text: 'Takvimi, bütçeyi ve sponsor ilişkilerini yürütür; dört ekibin aynı hedefe çalışmasını sağlar.' },
+  { id: 'yonetim', art: yonetim, text: 'Takvimi, bütçeyi ve sponsor ilişkilerini yürütür; dört ekibin aynı hedefe çalışmasını sağlar.' },
   { id: 'yazilim', art: yazilim, text: 'Otonom görev algoritmaları, bilgisayarlı görü, simülasyon ve yer kontrol istasyonu arayüzü.' },
-  { id: 'elektrik', art: elektronik, text: 'Devre tasarımı, güç dağıtımı ve İHA ile yer istasyonu arasındaki haberleşme.' },
+  { id: 'elektrik', art: devre, text: 'Devre tasarımı, güç dağıtımı ve İHA ile yer istasyonu arasındaki haberleşme.' },
   { id: 'makine', art: mekanik, text: 'Gövde ve kanat tasarımı, yapısal analiz ve üretim.' },
 ];
 const size = (id: string) => team.filter((m) => m.dept === id || m.also.some((a: any) => a.dept === id)).length;
@@ -31,19 +31,18 @@ const shots = await Promise.all((gallery as any[]).map(async (g) => {
   return { ...g, src, full: (await getImage({ src, width: Math.min(src.width, 1800), format: 'webp' })).src };
 }));
 ---
-<Base title="Hakkımızda · Alacakaranlık" description="Aerodinamikten otonom yazılıma, görüntü işlemeden saha operasyonuna; dört departman ve tek hedefle TEKNOFEST 2027 Savaşan İHA'ya hazırlanan Alacakaranlık takımı.">
+<Base time={0.36} title="Hakkımızda · Alacakaranlık" description="Aerodinamikten otonom yazılıma, görüntü işlemeden saha operasyonuna; dört departman ve tek hedefle TEKNOFEST 2027 Savaşan İHA'ya hazırlanan Alacakaranlık takımı.">
   <section class="page-hero about-hero" aria-labelledby="h-baslik">
-    <Art src={atolye} eager parallax="0.05" pos="70% 50%" />
-    <div class="brush-edge" aria-hidden="true"></div>
+    <Art src={atolye} eager class="erit-b" parallax="0.03" pos="72% 40%" />
     <div class="wrap page-hero__text">
-      <h1 class="t-hero worn" id="h-baslik" data-reveal="mask">Hakkımızda</h1>
+      <h1 class="t-hero" id="h-baslik" data-reveal="baslik">Hakkımızda</h1>
       <p class="t-lead" data-reveal style="--d:2">Alacakaranlık, insansız hava araçları üzerine çalışan, yeni kurulmuş bir üniversite takımıdır.</p>
     </div>
   </section>
 
   <section class="section story" aria-labelledby="k-baslik">
     <div class="wrap grid">
-      <h2 class="t-section worn" id="k-baslik" data-reveal="mask">Dört departman, tek hedef</h2>
+      <h2 class="t-section" id="k-baslik" data-reveal="baslik">Dört departman, tek hedef</h2>
       <div class="story__text" data-reveal style="--d:2">
         <p class="t-lead">Aerodinamikten otonom yazılıma, görüntü işlemeden saha operasyonuna kadar her disiplini bir araya getirerek TEKNOFEST 2027 Savaşan İHA yarışmasına hazırlanıyoruz.</p>
         <p>Zifir, bu ortak aklın havalanan ilk eseri olacak. Hedefimiz net: otonom hava muharebesinde gökyüzünün en sessiz, en hızlı gölgesi olmak.</p>
@@ -59,26 +58,26 @@ const shots = await Promise.all((gallery as any[]).map(async (g) => {
     </div>
   </section>
 
-  <section class="units" aria-labelledby="dep-baslik">
-    <h2 class="sr" id="dep-baslik">Departmanlarımız</h2>
-    {units.map((u) => (
-      <article class="unit">
-        <Art src={u.art} class="unit__art" sizes="(max-width:900px) 100vw, 58vw" parallax="0.05" />
-        <div class="wrap grid">
-          <div class="unit__text">
-            <h3 class="t-section" data-reveal="mask">{departments.find((d) => d.id === u.id)!.label}</h3>
-            <p class="t-lead" data-reveal style="--d:2">{u.text}</p>
-            <p class="unit__n" data-reveal style="--d:3">{size(u.id)} kişi</p>
-          </div>
-        </div>
-      </article>
-    ))}
-    <div class="wrap units__end"><Btn href="/takim" kind="secondary">Ekibi Tanı</Btn></div>
+  <section class="section units" aria-labelledby="dep-baslik">
+    <div class="wrap">
+      <h2 class="t-section" id="dep-baslik" data-reveal="baslik">Departmanlar</h2>
+      <div class="units__grid">
+        {units.map((u) => (
+          <article class="unit">
+            <div class="unit__art" data-reveal="gorsel"><Art src={u.art} sizes="(max-width:900px) 100vw, 50vw" widths={[640, 1100, 1600]} /></div>
+            <h3>{departments.find((d) => d.id === u.id)!.label}</h3>
+            <p>{u.text}</p>
+            <p class="unit__n">{size(u.id)} kişi</p>
+          </article>
+        ))}
+      </div>
+      <div class="units__end"><Btn href="/takim" kind="secondary">Ekibi Tanı</Btn></div>
+    </div>
   </section>
 
   <section class="section news" id="haberler" aria-labelledby="n-baslik">
     <div class="wrap">
-      <h2 class="t-section worn" id="n-baslik" data-reveal="mask">Haberler</h2>
+      <h2 class="t-section" id="n-baslik" data-reveal="baslik">Haberler</h2>
       <div class="news__grid">
         {news.map((n, i) => (
           <article class="item" data-reveal style={`--d:${i}`}>
@@ -96,13 +95,12 @@ const shots = await Promise.all((gallery as any[]).map(async (g) => {
     <div class="wrap">
       {shots.length === 0 ? (
         <div class="gallery__empty">
-          <h2 class="t-section worn" id="g-baslik" data-reveal="mask">İlk kareler yolda</h2>
-          <p class="t-lead" data-reveal style="--d:2">Atölye çalışmaları, testler ve saha görüntüleri burada birikecek. Zifir’in yolculuğunu kare kare belgeliyoruz.</p>
-          <div data-reveal style="--d:3"><TextLink href="https://www.instagram.com/alacakaranlik.iha/" target="_blank" rel="noopener">Instagram’da takip et</TextLink></div>
+          <h2 class="t-section" id="g-baslik" data-reveal="baslik">Arşiv hazırlanıyor</h2>
+          <div data-reveal style="--d:1"><p>Atölye çalışmaları, testler ve saha görüntüleri burada birikecek. Zifir’in yolculuğunu kare kare belgeliyoruz.</p><TextLink href="https://www.instagram.com/alacakaranlik.iha/" target="_blank" rel="noopener">Instagram’da takip et</TextLink></div>
         </div>
       ) : (
         <>
-          <h2 class="t-section worn" id="g-baslik" data-reveal="mask">Galeri</h2>
+          <h2 class="t-section" id="g-baslik" data-reveal="baslik">Galeri</h2>
           <ul class="gallery__grid">
             {shots.map((g, i) => (
               <li><button data-shot={i} data-full={g.full} data-caption={g.caption}><Image src={g.src} alt={g.caption} width={760} loading="lazy" /></button></li>
@@ -119,7 +117,7 @@ const shots = await Promise.all((gallery as any[]).map(async (g) => {
   </section>
 
   <script>
-    import { openModal } from '../scripts/main.js';
+    import { openModal } from '../scripts/modal.js';
     const d = document.getElementById('shot') as HTMLDialogElement | null;
     if (d) {
       const items = [...document.querySelectorAll<HTMLElement>('[data-shot]')];
