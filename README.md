@@ -1,68 +1,48 @@
-# Alacakaranlık — Koyu Komuta Merkezi
+# Alacakaranlık web sitesi
 
-Teknofest **Savaşan İHA** takımı Alacakaranlık ve İHA'sı **Zifir** için tanıtım + sponsor web sitesi.
-
-## Önizleme
-
-| Hero | Hakkımızda |
-|---|---|
-| ![Hero](screenshots/01-hero.png) |
-
-## Konsept
-
-- **Hava:** Taktik HUD / komuta merkezi estetiği; yüksek teknoloji, fütüristik.
-- **Renk:** Koyu lacivert zemin (#070b16), kırmızı vurgu (#d2232a), cyan teknoloji aksanı (#38e0ff).
-- **Tipografi:** Chakra Petch (başlık) + IBM Plex Mono (telemetri/etiket) + Manrope (gövde).
-- **Animasyon:** Yüksek — HUD tarama çizgisi, nişangah pulse, hareketli grid, blink. `prefers-reduced-motion` ile kapatılır.
-
-## Sayfa yapısı
-
-Site çok sayfalıdır; tüm sayfalar ortak sticky nav + footer kullanır:
-
-| Sayfa | Dosya | İçerik |
-|---|---|---|
-| Ana Sayfa | `Alacakaranlik.dc.html` | 3D hero, manifesto, Zifir & takım teaser'ları, sponsor çağrısı |
-| Hakkımızda | `Hakkimizda.dc.html` | Takım tanıtımı, istatistikler, haberler, galeri |
-| Zifir | `Zifir.dc.html` | İHA teknik veriler, kabiliyetler, yarışma yol haritası (`#yarisma`) |
-| Takım | `Takim.dc.html` | Üye kartları, departman filtresi, detay overlay |
-| Sponsorluk | `Sponsorluk.dc.html` | Neden sponsor, paketler (`#paketler`), malzeme listesi ve tahmini fiyatlar (`#malzemeler`), iletişim formu (`#iletisim`) |
-| Test Uçuşu | `oyun.html` | Mini oyun |
-
-`index.html` ana sayfaya yönlendirir.
-
-## Mobil düzen
-
-Masaüstü düzeni satır içi stillerde (`style="..."`) durur ve **değişmez**. Mobil,
-ayrı dosyalar yerine her sayfanın `<helmet><style>` bloğunun sonundaki
-`MOBİL DÜZEN` katmanıyla kurulur:
-
-- Kancalar `data-m="..."` özniteliğidir (`nav`, `menu`, `btn`, `mcard`, `specs`, `cd`, …).
-  Satır içi stilleri ezmek gerektiği için kurallar `!important` kullanır.
-- Kırılım noktaları: **880px** (ana mobil düzen — hamburger menü de burada devreye girer),
-  **600px** (telefon: takım kartları liste satırına döner, hero HUD koordinatları gizlenir),
-  ayrıca yan çevrilmiş telefon için `max-height:560px and (orientation:landscape)`.
-- `viewport-fit=cover` + `env(safe-area-inset-*)` ile çentikli ekranlar desteklenir;
-  `prefers-reduced-motion` animasyonları kapatır.
-- Ana sayfadaki 3B sahne CSS ile ayarlanamaz; `frameCamera()` kamerayı en-boy
-  oranına göre kurar. Dikey ekranda kamera yükselip geriye çekilir (yatay görüş
-  alanı daralınca platform kadraj dışında kalıyordu), yatayda özgün çerçeveleme
-  korunur.
-
-Yeni bir bölüm eklerken: masaüstü için satır içi stili yaz, dar ekranda bozulan
-ne varsa `data-m` kancası verip `MOBİL DÜZEN` bloğunda düzelt.
-
-## İçerik / placeholder
-
-Gerçek veriyle değiştirilecek alanlar:
-- `Takim.dc.html` → `roster()` — üye bilgileri.
-- `Sponsorluk.dc.html` — sponsor slotları.
-- `Sponsorluk.dc.html` → `catalog` — malzeme listesi. Temin edilen parçanın satırına `{ have:true }` yazılınca "Elimizde olanlar"a geçer ve toplamdan düşer.
-- Görseller: haber kartları ve galeri `GÖRSEL` placeholder kutuları.
-- Marka görselleri: `assets/alacakaranliklogo.png` (amblem) ve `assets/alacakaranlikisim.png` (wordmark). Eski ETU AERO logoları kaldırıldı.
+TOBB ETÜ Alacakaranlık takımının ve takımın TEKNOFEST 2027 Savaşan İHA aracı Zifir'in tanıtım ve sponsorluk sitesi. [Astro](https://astro.build) ile üretilen statik bir sitedir.
 
 ## Çalıştırma
 
-`*.dc.html` dosyaları bu tasarım ortamının Design Component formatıdır (inline-style, `support.js` ile çalışır). Üretime taşırken kök dizindeki **`handoff.md`** dosyasındaki teknik notları izleyin (stack, responsive breakpoint'ler, form backend, SEO).
+Node 22.23 veya üstü gerekir.
 
----
-© 2026 Alacakaranlık · TOBB ETÜ · Savaşan İHA
+```sh
+npm install
+npm run dev      # geliştirme sunucusu
+npm run build    # dist/ klasörüne derler
+npm run preview  # derlenmiş siteyi açar
+```
+
+## Sayfalar
+
+| Adres | Dosya | İçerik |
+|---|---|---|
+| `/` | `src/pages/index.astro` | Zifir açılışı, destek, misyon, yol haritası, ekip |
+| `/hakkimizda` | `src/pages/hakkimizda.astro` | Takım, departmanlar, haberler (`#haberler`), galeri (`#galeri`) |
+| `/zifir` | `src/pages/zifir.astro` | Teknik veriler, kabiliyetler, yarışma ve geri sayım (`#yarisma`), yol haritası |
+| `/takim` | `src/pages/takim.astro` | Üyeler, departman filtresi, üye ayrıntıları |
+| `/sponsorluk` | `src/pages/sponsorluk.astro` | Paketler (`#paketler`), malzeme listesi (`#malzemeler`), iletişim (`#iletisim`) |
+| `/oyun` | `src/pages/oyun.astro` | Test Uçuşu mini oyunu |
+
+Eski `*.dc.html` ve `oyun.html` adresleri `vercel.json` ile yeni adreslere yönlenir.
+
+## İçerik güncelleme
+
+Metinlerin çoğu `src/data/` içindedir; sayfa koduna dokunmak gerekmez.
+
+| Ne değişecek | Nerede |
+|---|---|
+| Teknik değerler | `zifir.js` → `specs`. `value` boşken sitede "Yakında" yazar. |
+| Yol haritası | `zifir.js` → `roadmap`. `state`: `done`, `active` ya da `next`. |
+| Final tarihi | `zifir.js` → `competition.target`. Şu anki 27 Ağustos 2027 tahminidir. |
+| Üyeler | `team.js`. Fotoğraf `src/assets/team/<id>.jpg`, kadraj `crops`. |
+| Paketler, malzemeler | `sponsorship.js`. Temin edilen parça `have: true` ile "Elimizde olanlar"a geçer. |
+| Haberler | `news.js` → `news` |
+| Galeri | Fotoğrafı `src/assets/galeri/` içine koyup `news.js` → `gallery` listesine ekleyin. Geliştirme sunucusunu yeniden başlatın. |
+| E-posta, sosyal hesaplar | `site.js` |
+
+## Tasarım
+
+- Renk, yazı ve boşluk değerleri `src/styles/tokens.css` içindedir. Yazı tipleri siteyle birlikte sunulur: Barlow Condensed, Manrope, IBM Plex Mono.
+- Açılış `src/scripts/hero.js` ile hareketlenir: gökyüzü ve örtülü araç iki ayrı katmandır; bulutlar ve kumaş oynar, kanatlar sabit kalır. WebGL2 yoksa ya da kullanıcı hareketi azaltmışsa aynı görselin durağan hâli görünür.
+- `src/assets/art/` içindeki sahneler, açılış görselinin üslubunda üretilmiş illüstrasyonlardır. Takımın gerçek atölyesini göstermezler. Üye fotoğrafları gerçektir; yalnızca CSS ile hafif renk dengesi uygulanır.
