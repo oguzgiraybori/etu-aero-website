@@ -152,7 +152,10 @@ const leads = team.filter((m) => m.lead).slice(0, 4);
     import { mountHero } from '../scripts/hero.js';
     import { small, still } from '../scripts/loop.js';
     const host = document.getElementById('hero')!;
-    mountHero(host).then((h) => { (window as any).sahne = h; }, () => {});
+    // sahne, sayfa yüklenip tarayıcı boşa çıkınca kurulur; o ana kadar aynı görselin durağan hâli görünür
+    const start = () => mountHero(host).then((h) => { (window as any).sahne = h; }, () => {});
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
     // başlık arka plandan biraz daha hızlı kayar
     const text = document.getElementById('hero-text')!;
     if (!still && !small) addEventListener('scroll', () => { if (scrollY < innerHeight) text.style.transform = `translate3d(0,${(-scrollY * 0.12).toFixed(1)}px,0)`; }, { passive: true });
