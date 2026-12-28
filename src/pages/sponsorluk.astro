@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import Btn from '../components/Btn.astro';
+import TextLink from '../components/TextLink.astro';
+import Icon from '../components/Icon.astro';
+import { site, social } from '../data/site.js';
+import { sponsors, reasons, tiers, parts, owned, tl, missing, total, partMail, tierMail, contacts } from '../data/sponsorship.js';
+import hangar from '../assets/art/hangar.webp';
+import kapi from '../assets/art/kapi-ic.webp';
+import '../styles/pages/sponsorship.css';
+const rows = tiers.flatMap((t, i) => t.perks.map((p) => ({ p, from: i })));
+---
+<Base title="Sponsorluk · Alacakaranlık" description="Markanızı geleceğin mühendislerinin ve milli teknoloji hamlesinin yanına yazın. Alacakaranlık Savaşan İHA takımına sponsor olun; Zifir'i birlikte havalandıralım.">
+  <section class="page-hero sp-hero" aria-labelledby="s-baslik">
+    <Art src={hangar} eager parallax="0.05" pos="50% 100%" />
+    <canvas class="dust" data-dust="12" aria-hidden="true"></canvas>
+    <div class="brush-edge" aria-hidden="true"></div>
+    <div class="wrap page-hero__text">
+      <h1 class="t-hero worn" id="s-baslik" data-reveal="mask">Geleceği birlikte inşa edelim.</h1>
+      <p class="t-lead" data-reveal style="--d:2">Markanızı geleceğin mühendislerinin ve milli teknoloji hamlesinin yanına yazın. Zifir’i birlikte havalandıralım.</p>
+      <div class="btn-row" data-reveal style="--d:3"><Btn href="#paketler">Paketleri İncele</Btn><Btn href="#iletisim" kind="secondary" arrow={false}>İletişime Geç</Btn></div>
+    </div>
+  </section>
+
+  <section class="section why" aria-labelledby="w-baslik">
+    <div class="wrap grid">
+      <h2 class="t-section worn" id="w-baslik" data-reveal="mask">Neden Alacakaranlık?</h2>
+      <ol class="why__list">
+        {reasons.map((r, i) => (
+          <li data-reveal style={`--d:${i % 2}`}>
+            <span class="why__no num" aria-hidden="true">{i + 1}</span>
+            <div><h3 class="t-sub">{r.name}</h3><p>{r.text}</p></div>
+            <Icon name={r.icon} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tiers" id="paketler" aria-labelledby="p-baslik">
+    <div class="wrap">
+      <div class="tiers__head">
+        <h2 class="t-section worn" id="p-baslik" data-reveal="mask">Paketler</h2>
+        <p data-reveal style="--d:2">Her bütçeye uygun bir destek yolu var. Kademeler birikimlidir; üst paketler alt paketlerin tüm ayrıcalıklarını kapsar.</p>
+      </div>
+
+      <table class="cmp" data-reveal>
+        <caption class="sr">Paketlerin ayrıcalık karşılaştırması</caption>
+        <thead>
+          <tr><td></td>{tiers.map((t) => <th scope="col" class:list={[t.main && 'main']}><span class="cmp__name">{t.name}</span><span class="cmp__note">{t.note}</span></th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row">{r.p}</th>{tiers.map((t, i) => <td class:list={[t.main && 'main']}>{i >= r.from ? <><Icon name="tamam" /><span class="sr">Var</span></> : <span class="sr">Yok</span>}</td>)}</tr>
+          ))}
+        </tbody>
+        <tfoot><tr><td></td>{tiers.map((t) => <td class:list={[t.main && 'main']}><Btn href={tierMail(t)} small arrow={false} kind={t.main ? 'primary' : 'secondary'} aria-label={`${t.name} paketi için e-posta gönder`}>Sponsor Ol</Btn></td>)}</tr></tfoot>
+      </table>
+
+      <div class="acc">
+        {[...tiers].reverse().map((t) => (
+          <details open={t.main} class:list={[t.main && 'main']}>
+            <summary><span><b>{t.name}</b>{t.note}</span><Icon name="asagi" /></summary>
+            <ul>
+              {rows.filter((r) => r.from <= tiers.indexOf(t)).reverse().map((r) => <li><Icon name="tamam" />{r.p}</li>)}
+            </ul>
+            <Btn href={tierMail(t)} arrow={false} kind={t.main ? 'primary' : 'secondary'}>{t.name} paketi için yazın</Btn>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section parts" id="malzemeler" aria-labelledby="ma-baslik">
+    <div class="wrap">
+      <div class="tiers__head">
+        <h2 class="t-section worn" id="ma-baslik" data-reveal="mask">Zifir’in bir parçası olun</h2>
+        <p data-reveal style="--d:2">Zifir’i uçurmak için henüz elimizde olmayan parçalar ve tahmini fiyatları. Tek bir parçaya, bir sisteme ya da listenin tamamına sponsor olabilirsiniz.</p>
+      </div>
+      <div class="parts__grid">
+        {parts.map((g) => (
+          <section data-reveal aria-label={g.title}>
+            <h3 class="t-sub">{g.title}</h3>
+            <ul>
+              {g.items.filter((p: any) => !p.have).map((p: any) => (
+                <li>
+                  <div><strong>{p.name}</strong><span>{p.desc}</span></div>
+                  <div class="parts__buy"><b class="num">{tl(p.price, p.upTo)}</b><a class="firca" href={partMail(p)} aria-label={`${p.name} için sponsor ol, e-posta gönder`}>Sponsor ol</a></div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div class="parts__sum" data-reveal>
+        <div><p>{missing.length} parçanın tahmini toplamı</p><p class="parts__total num">{total}</p></div>
+        <div><p>Elimizde olanlar</p><ul>{[...owned, ...parts.flatMap((g) => g.items).filter((p: any) => p.have).map((p) => p.name)].map((o) => <li>{o}</li>)}</ul></div>
+        <p class="parts__note">Fiyatlar 2026 ön maliyet çalışmamızdaki tahminlerdir. Gövde üretimi, test ve ulaşım giderleri dahil değildir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="iletisim" aria-labelledby="i-baslik">
+    <Art src={kapi} class="contact__art" parallax="0.05" sizes="60vw" />
+    <div class="wrap grid">
+      <div class="contact__head">
+        <h2 class="t-section worn" id="i-baslik" data-reveal="mask">{sponsors.length ? 'Paketleri konuşalım' : 'İlk destekçimiz siz olun'}</h2>
+        <p class="t-lead" data-reveal style="--d:2">Zifir henüz yolun başında. Paketleri konuşalım, size özel bir iş birliği tasarlayalım; yazın, en kısa sürede dönüş yapalım.</p>
+        <div class="contact__main" data-reveal style="--d:3">
+          <Btn href={`mailto:${site.email}?subject=${encodeURIComponent('Sponsorluk görüşmesi')}`}>E-posta Gönder</Btn>
+          <button class="btn btn--secondary" id="kopyala" data-mail={site.email}>Adresi Kopyala</button>
+          <p class="contact__mail">{site.email}</p>
+          <p class="contact__ok" role="status" id="kopya-durum"></p>
+        </div>
+      </div>
+      <div class="contact__people" data-reveal style="--d:2">
+        <h3 class="t-sub">Takım liderleri</h3>
+        <ul>
+          {contacts.map((c) => <li><div><strong>{c.name}</strong><span>{c.role}</span></div><a class="firca" href={`mailto:${c.email}`}>{c.email}</a></li>)}
+        </ul>
+        <p>{site.place}. {social.map((s, i) => <>{i > 0 && ', '}<a class="inline" href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const b = document.getElementById('kopyala') as HTMLButtonElement, st = document.getElementById('kopya-durum')!;
+    let t = 0;
+    b.addEventListener('click', async () => {
+      const mail = b.dataset.mail!;
+      let ok = false;
+      try { await navigator.clipboard.writeText(mail); ok = true; } catch {
+        // pano izni yoksa adresi seçili bırak
+        const r = document.createRange(); r.selectNodeContents(document.querySelector('.contact__mail')!);
+        const s = getSelection()!; s.removeAllRanges(); s.addRange(r);
+      }
+      st.textContent = ok ? 'Adres kopyalandı.' : 'Kopyalanamadı; adres seçildi, elle kopyalayabilirsiniz.';
+      clearTimeout(t); t = window.setTimeout(() => { st.textContent = ''; }, 5000);
+    });
+  </script>
+</Base>
