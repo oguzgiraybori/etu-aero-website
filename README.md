@@ -43,6 +43,10 @@ Metinlerin çoğu `src/data/` içindedir; sayfa koduna dokunmak gerekmez.
 
 ## Tasarım
 
-- Renk, yazı ve boşluk değerleri `src/styles/tokens.css` içindedir. Yazı tipleri siteyle birlikte sunulur: Barlow Condensed, Manrope, IBM Plex Mono.
-- Açılış `src/scripts/hero.js` ile hareketlenir: gökyüzü ve örtülü araç iki ayrı katmandır; bulutlar ve kumaş oynar, kanatlar sabit kalır. WebGL2 yoksa ya da kullanıcı hareketi azaltmışsa aynı görselin durağan hâli görünür.
-- `src/assets/art/` içindeki sahneler, açılış görselinin üslubunda üretilmiş illüstrasyonlardır. Takımın gerçek atölyesini göstermezler. Üye fotoğrafları gerçektir; yalnızca CSS ile hafif renk dengesi uygulanır.
+Sanat yönetiminin adı "Cinematic Nocturne, Blue Hour": sayfa gün batımının son ışığında açılır, aşağı indikçe geceye döner.
+
+- Renk, yazı ve boşluk değerleri `src/styles/tokens.css` içindedir. Yazı tipleri siteyle birlikte sunulur: Sora (başlık), Manrope (metin), IBM Plex Mono (küçük etiket).
+- **Gökyüzü:** `src/components/Sky.astro` altı gökyüzü aşamasını, bulutları, sisi ve yıldızları üst üste koyar. Bölümlerin saati `data-time` ile verilir (0 gün batımı, 1 zifir); `src/scripts/twilight.js` kaydırmaya göre aradaki değerleri yumuşakça hesaplar. Alt sayfaların başlangıç saati `Base` bileşeninin `time` değeridir.
+- **Açılış:** örtülü araç saydam bir katmandır (`src/assets/nocturne/hero/`). Kanat uçlarından sarkan kumaşın hafif salınımı `src/scripts/hero.worker.js` içinde, sayfayı yavaşlatmadan ayrı iş parçacığında çizilir. Tarayıcı desteklemiyorsa, cihaz zayıfsa ya da kullanıcı hareketi azaltmışsa aynı görselin durağan hâli görünür.
+- **Sahneler:** `src/assets/nocturne/sahne/` içindekiler, açılış görselinin üslubunda üretilmiş illüstrasyonlardır. Takımın gerçek atölyesini ya da aracını göstermezler. Üye fotoğrafları gerçektir; yalnızca CSS ile hafif renk dengesi uygulanır.
+- **Oyun:** `src/scripts/oyun.js`. Oyundaki araç temsilidir.
