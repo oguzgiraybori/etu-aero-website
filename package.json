@@ -8,8 +8,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource/alegreya-sans": "^6.0.1",
-    "@fontsource/grenze": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "astro": "^7.5.3"
   }
 }
