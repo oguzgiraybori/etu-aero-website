@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Art from '../components/Art.astro';
+import gece from '../assets/art/gece.webp';
+import gok from '../assets/art/oyun-gok.webp?url';
+import bulut from '../assets/art/oyun-bulut.webp?url';
+import dag from '../assets/art/oyun-dag.webp?url';
+import '../styles/pages/game.css';
+---
+<Base title="Test Uçuşu · Alacakaranlık" description="Alacakaranlık Savaşan İHA takımının mini uçuş oyunu. Drone dalgalarını püskürt, bossları yen, yeteneklerini seç.">
+  <section class="game" aria-labelledby="o-baslik">
+    <Art src={gece} eager class="fade-b" />
+    <div class="wrap game__in">
+      <div class="game__text">
+        <h1 class="t-hero worn" id="o-baslik"><span class="doku">Test Uçuşu</span></h1>
+        <p class="t-lead">Gelen drone dalgalarını püskürt, üsse ulaşmalarına izin verme.</p>
+        <dl class="keys">
+          <div><dt><kbd>←</kbd> <kbd>→</kbd> ya da <kbd>A</kbd> <kbd>D</kbd></dt><dd>Hareket</dd></div>
+          <div><dt><kbd>Boşluk</kbd></dt><dd>Ateş</dd></div>
+          <div><dt><kbd>Ctrl</kbd> <kbd>Shift</kbd></dt><dd>Yetenek</dd></div>
+          <div><dt><kbd>P</kbd></dt><dd>Duraklat</dd></div>
+        </dl>
+        <p class="game__note">Oyundaki araç temsilidir, Zifir’in tasarımı değildir.</p>
+      </div>
+      <div class="cabinet">
+        <div class="hud">
+          <div><span>Skor</span><b class="num" id="score">0</b></div>
+          <div class="hud__mid"><span>Bölüm</span><b class="num" id="wave">1.1</b></div>
+          <div class="hud__end"><span>Can</span><b class="lives" id="lives" role="img" aria-label="3 can"><i></i><i></i><i></i></b></div>
+          <button id="pause" class="hud__pause" aria-label="Duraklat ya da devam et" disabled><Icon name="duraklat" /></button>
+        </div>
+        <div class="stage" data-gok={gok} data-bulut={bulut} data-dag={dag}>
+          <canvas id="game" aria-label="Oyun alanı" role="img"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="ov-kicker" id="ovKicker"></div>
+            <h2 id="ovTitle">Kalkışa hazır</h2>
+            <p id="ovText"></p>
+            <div class="ov-btns" id="ovBtns"></div>
+          </div>
+        </div>
+        <div class="ability" id="ability" aria-label="Özel yetenekler"></div>
+        <div class="touch">
+          <button id="tLeft" aria-label="Sola"><Icon name="ok" /></button>
+          <button id="tRight" aria-label="Sağa"><Icon name="ok" /></button>
+          <button id="tAbility" disabled>Özel</button>
+          <button id="tFire" class="fire">Ateş</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/oyun.js';
+  </script>
+</Base>
