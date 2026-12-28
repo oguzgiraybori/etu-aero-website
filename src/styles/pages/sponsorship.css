@@ -44,8 +44,10 @@
 .parts__sum ul { margin-top: 8px; } .parts__sum li { font-weight: 550; color: var(--text-primary); }
 .parts__note { grid-column: 1 / -1; font-size: 15px; color: var(--text-muted); }
 
-.contact { position: relative; isolation: isolate; padding-block: clamp(110px, 13vw, 210px) calc(var(--section) * .6); }
-.contact__art { z-index: -1; }
+/* hangar yazıların arkasında değil altında durur: sayfanın son ışığı */
+.contact { position: relative; isolation: isolate; padding-block: clamp(110px, 13vw, 210px) clamp(330px, 33vw, 620px); }
+.contact .contact__art { z-index: -1; inset: auto 0 0; height: clamp(520px, 57vw, 1080px); -webkit-mask-image: linear-gradient(transparent, #000 42% 84%, transparent); mask-image: linear-gradient(transparent, #000 42% 84%, transparent); }
+.contact__art img { filter: saturate(.72) brightness(1.12); }
 .contact__head { grid-column: 1 / 7; }
 .contact__head > * + * { margin-top: 24px; }
 .contact__head .t-lead { color: var(--text-primary); }
