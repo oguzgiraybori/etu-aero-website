@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/Alacakaranlik.dc.html", "destination": "/", "permanent": true },
+    { "source": "/Hakkimizda.dc.html", "destination": "/hakkimizda", "permanent": true },
+    { "source": "/Zifir.dc.html", "destination": "/zifir", "permanent": true },
+    { "source": "/Takim.dc.html", "destination": "/takim", "permanent": true },
+    { "source": "/Sponsorluk.dc.html", "destination": "/sponsorluk", "permanent": true },
+    { "source": "/oyun.html", "destination": "/oyun", "permanent": true }
+  ]
+}
